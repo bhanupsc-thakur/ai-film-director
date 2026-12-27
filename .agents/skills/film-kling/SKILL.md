@@ -1,6 +1,6 @@
 ---
 name: film-kling
-description: "Kling 4.5 Preview video prompt specialist. Authors, transcribes, lints, and repairs Text-to-Video, First-Frame I2V, and Start+End Chained I2V prompts using the battle-tested 4-Block Storyboard Skeleton (timed to 0.5s) or Diko's 11-Section Sakuga format. Enforces <=45s chapters, BGM-off defaults, character drift-locks, and Gate 4 QA."
+description: "Kling 4.5 Preview video prompt specialist authoring Text-to-Video, First-Frame I2V, and Start+End Chained I2V prompts via the 4-Block Storyboard Skeleton (0.5s shot lists) or Diko 11-Section Sakuga format, enforcing <=45s limits, BGM-off defaults, drift-locks, and Gate 4 QA. Use when writing, transcribing, linting, or repairing Kling 4.5 video prompts."
 ---
 
 # Film Kling — Kling 4.5 Preview Prompt Specialist

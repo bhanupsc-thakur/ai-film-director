@@ -543,10 +543,128 @@ def lint_seedance(
     return LintReport(mode="seedance", passed=passed, stats=stats, issues=issues)
 
 
+FOUNTAIN_HEADING_RE = re.compile(
+    r"^\s*(?:\.(?=\S)|(?:INT|EXT|EST|INT\.?/EXT|I/E)\b)",
+    re.IGNORECASE,
+)
+
+CAMERA_LEAK_RE = re.compile(
+    r"\b(?:we\s+(?:see|hear|watch|pan|cut\s+to)|camera\s+(?:pans|zooms|tracks|dollies|pushes|pulls)|"
+    r"close[\s-]up\s+on|angle\s+on|cut\s+to:)\b",
+    re.IGNORECASE,
+)
+
+UNFILMABLE_RE = re.compile(
+    r"\b(?:realizes|secretly\s+(?:thinks|feels|remembers|wishes|knows)|thinks\s+to\s+(?:himself|herself|themselves)|"
+    r"feels\s+a\s+(?:wave|rush|pang|surge)\s+of|deep\s+down\s+(?:he|she|they)\s+know)\b",
+    re.IGNORECASE,
+)
+
+PAREN_LINE_RE = re.compile(r"^\s*\(([^)]{2,})\)\s*$")
+EMOTION_PAREN_RE = re.compile(
+    r"\b(?:angrily|sadly|happily|nervously|sarcastically|hiding|masking|secretly|bitterly|coldly|warmly|fearfully)\b",
+    re.IGNORECASE,
+)
+
+
+def lint_fountain(text: str) -> LintReport:
+    """Validate Fountain (.fountain) screenplay format and visual-only writing red lines."""
+    issues: list[Issue] = []
+    lines = text.splitlines()
+    scene_headings = 0
+    chapter_headers = 0
+    non_empty_lines = 0
+    in_title_page = True
+    title_kv_re = re.compile(r"^[A-Za-z][A-Za-z0-9 _-]+:\s*")
+
+    for idx, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if not stripped:
+            in_title_page = False
+            continue
+
+        if in_title_page and title_kv_re.match(stripped):
+            continue
+        in_title_page = False
+        non_empty_lines += 1
+
+        if stripped.startswith("#"):
+            chapter_headers += 1
+            continue
+        if stripped.startswith("="):
+            continue
+
+        if PLACEHOLDER_RE.search(line):
+            issues.append(Issue("ERROR", "UNRESOLVED_PLACEHOLDER", f"Unresolved placeholder: {stripped[:80]}", idx))
+        if SHORTCUT_RE.search(line):
+            issues.append(Issue("ERROR", "LAZY_SHORTCUT", "Avoid 'same as above' shortcuts in scripts.", idx))
+
+        if FOUNTAIN_HEADING_RE.match(stripped):
+            scene_headings += 1
+            continue
+
+        if CAMERA_LEAK_RE.search(stripped):
+            issues.append(
+                Issue(
+                    "ERROR",
+                    "SPEC_CAMERA_LEAK",
+                    f"Camera/directing phrase inside spec script (leave shot design to film-director): {stripped[:80]}",
+                    idx,
+                )
+            )
+        if UNFILMABLE_RE.search(stripped):
+            issues.append(
+                Issue(
+                    "ERROR",
+                    "UNFILMABLE_INTERIORITY",
+                    f"Unfilmable internal thought/emotion (translate into visible behavior): {stripped[:80]}",
+                    idx,
+                )
+            )
+
+        paren_match = PAREN_LINE_RE.match(stripped)
+        if paren_match:
+            inner = paren_match.group(1).strip()
+            words = inner.split()
+            if EMOTION_PAREN_RE.search(inner) or len(words) > 3:
+                issues.append(
+                    Issue(
+                        "WARN",
+                        "PARENTHETICAL_CRUTCH",
+                        f"Avoid emotional or long parentheticals ('({inner})'); keep rare blocking cues <=3 words.",
+                        idx,
+                    )
+                )
+
+    if scene_headings == 0:
+        issues.append(
+            Issue(
+                "ERROR",
+                "NO_SCENE_HEADING",
+                "No Fountain scene heading found (expected INT./EXT. or forced '.Heading').",
+            )
+        )
+
+    est_pages = round(max(non_empty_lines / 35.0, 0.25), 2) if non_empty_lines else 0.0
+    stats: dict[str, object] = {
+        "scene_headings": scene_headings,
+        "chapter_headers": chapter_headers,
+        "non_empty_lines": non_empty_lines,
+        "estimated_pages": est_pages,
+    }
+    passed = not any(i.severity == "ERROR" for i in issues)
+    return LintReport(mode="fountain", passed=passed, stats=stats, issues=issues)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("prompt_file", type=Path, help="Path to prompt file (or '-' to read stdin).")
-    parser.add_argument("--mode", choices=("kling", "seedance"), default="kling", help="Target prompt format.")
+    parser.add_argument("prompt_file", type=Path, help="Path to prompt or .fountain script (or '-' to read stdin).")
+    parser.add_argument(
+        "--mode",
+        choices=("kling", "seedance", "fountain"),
+        default="kling",
+        help="Target format: kling (4-Block), seedance (V8), or fountain (.fountain spec script).",
+    )
     parser.add_argument("--max-duration", type=float, default=45.0, help="Provider clip ceiling in seconds (default: 45).")
     parser.add_argument("--chained", action="store_true", help="Kling: enforce Start Frame & End Frame anchor locks.")
     parser.add_argument("--allow-bgm", action="store_true", help="Allow generated BGM instead of enforcing BGM-off default.")
@@ -573,6 +691,8 @@ def main(argv: list[str] | None = None) -> int:
             allow_bgm=args.allow_bgm,
             allow_fast_cuts=args.allow_fast_cuts,
         )
+    elif args.mode == "fountain":
+        report = lint_fountain(text)
     else:
         asset_list = [a.strip() for a in args.assets.split(",") if a.strip()] if args.assets else None
         report = lint_seedance(
@@ -597,7 +717,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     else:
         status = "PASS" if report.passed else "FAIL"
-        print(f"[{status}] {report.mode.upper()} prompt lint — stats: {report.stats}")
+        print(f"[{status}] {report.mode.upper()} lint — stats: {report.stats}")
         for issue in report.issues:
             loc = f" (line {issue.line})" if issue.line else ""
             print(f"  {issue.severity} [{issue.code}]{loc}: {issue.message}")

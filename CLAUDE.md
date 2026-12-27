@@ -10,7 +10,8 @@ Follow the full routing, quality-gate, and manual-generation-by-default rules in
 - **Default to manual generation**: Deliver clean, copy-pasteable prompts and production docs. Never run paid generation APIs or automate generator websites unless explicitly authorized for a connected CLI/MCP.
 - **No shortcuts in prompts**: Re-state every character's full visual spec and drift-lock rules in every chapter prompt (never write "same as above"). Disable BGM/text/UI by default so music is mixed cleanly in post.
 - **Automated checks before delivery**:
+  - Lint Fountain `.fountain` scripts: `python3 scripts/lint_prompt.py --mode fountain path/to/script.fountain`
   - Lint Kling 4-block prompts: `python3 scripts/lint_prompt.py --mode kling path/to/prompt.txt`
   - Lint Seedance V8 prompts: `python3 scripts/lint_prompt.py --mode seedance --assets "C01A_Hero,L01_Rooftop" path/to/prompt.txt`
   - Log takes & costs: `python3 scripts/production_ledger.py --help`
-  - Verify installation: `python3 scripts/install.py --target claude --check`
+  - Verify skills & installation: `python3 scripts/check_skills.py --strict` and `python3 scripts/install.py --target claude --check`

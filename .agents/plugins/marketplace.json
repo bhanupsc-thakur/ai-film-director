@@ -1,0 +1,21 @@
+{
+  "name": "ai-film-director-marketplace",
+  "interface": {
+    "displayName": "AI Film Director"
+  },
+  "plugins": [
+    {
+      "name": "ai-film-director",
+      "description": "Modular 7-skill AI Film Director crew: screenwriting & dramaturgy, storyboarding & fight choreography, character sheets & drift-locks, Kling 4.5 & Seedance V8 prompts, and timecoded dailies/4K post-production.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

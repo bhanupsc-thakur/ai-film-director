@@ -1,6 +1,6 @@
 ---
 name: film-art-assets
-description: "Art Department & Visual Asset Bible specialist. Designs multi-panel character reference sheets (Nano Banana 3, GPT Image, Midjourney), Verbal Drift-Lock Cards, scene plates, prop states, Start/End chapter keyframes, and single-frame repair prompts. Prevents character face/outfit drift across video clips."
+description: "Art Department & Visual Asset Bible specialist designing Nano Banana 3 / GPT Image / Midjourney multi-panel character sheets, Verbal Drift-Lock Cards, scene plates, prop states, Start/End chapter keyframes, and single-frame repair prompts. Use when creating character sheets, preventing face/helmet drift, chaining chapter keyframes, or auditing risky visual assets."
 ---
 
 # Film Art & Visual Assets Department

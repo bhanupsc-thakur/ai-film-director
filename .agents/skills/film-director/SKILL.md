@@ -1,6 +1,6 @@
 ---
 name: film-director
-description: "Director, Storyboarder & Fight Choreographer. Owns director reads, blocking, 180-degree spatial continuity, acting beats, camera language, editing, sound-led pacing, 2D/3D/stop-motion & anime combat choreography, and independent subagent Shot Review."
+description: "Director, Storyboarder & Fight Choreographer owning blocking, 180-degree spatial continuity, acting beats, camera language, editing, sound-led pacing, 2D/3D/stop-motion & anime combat choreography, and 3-pass Shot Review. Use when storyboarding a locked script, designing fight choreography or camera movement, fixing cut density, or auditing shot continuity."
 ---
 
 # Film Director, Storyboarder & Fight Choreographer

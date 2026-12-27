@@ -2,7 +2,7 @@
 
 **A modular 7-skill AI filmmaking crew + deterministic CLI toolkit for Claude Code, Codex, Antigravity, and Cursor.**
 
-Turn any story idea, character sheet, or action sequence into a disciplined, multi-chapter film production pipeline—combining **Diko's** multi-agent film crew & QA gates with **DeRonin's** battle-tested 4-Block Kling 4.5 workflow, **Nano Banana 3** character drift-locks, **Seedance V8** A/B production cards, **automated pre-generation prompt linting**, **timecode-only dailies review**, and **single-pass 4K / 30 FPS post-production**.
+Turn any story idea, character sheet, or action sequence into a disciplined, multi-chapter film production pipeline—combining **Diko's** multi-agent film crew & QA gates, **DeRonin's** battle-tested 4-Block Kling 4.5 workflow & 4K post-production, and **`screenwriting-skills` dramaturgy** (Egri, McKee, Truby 7/22 organic anatomy, Cron's third rail, Genre Anatomy, Japanese *Kishōtenketsu*, Series Engines, and Fountain `.fountain` screenplays)—backed by **automated screenplay & prompt linting**, **skill compliance checks**, and **take/cost ledger tracking**.
 
 ---
 
@@ -10,12 +10,13 @@ Turn any story idea, character sheet, or action sequence into a disciplined, mul
 
 | Dimension | Baseline Workflows | **AI Film Director (`bhanupsc-thakur/ai-film-director`)** |
 | --- | --- | --- |
+| **Screenwriting & Dramaturgy** | Light outline prompts or massive un-routed theory dumps | **Task-routed `film-screenwriter`**: Three-Layer Premise Stack, Truby 7/22 Organic Anatomy & Four-Corner Opposition, Genre Anatomy, Series Engines, Japanese *Kishōtenketsu*, subtextual dialogue diagnostics, **Fountain `.fountain` output**, and <=45s chapter chaining |
 | **Crew Architecture** | 6 Chinese-only skills ending at prompt writing | **7 English-first skills** adding `film-post-review` (timecoded dailies, DaVinci Resolve assembly, ByteDance 4K/30fps upscale, cost ledger, original-IP commercial audit) |
 | **Kling 4.5 Prompting** | Heavy 11-section sakuga format OR unstructured prose | **Dual-mode**: Default **DeRonin 4-Block Storyboard Skeleton** (`HEADER → CHARACTERS → FIXED RULES → SHOT BY SHOT` timed to 0.5s, Start+End frame chaining) + optional **Diko Causal / 11-Section Sakuga** mode |
 | **Character Consistency** | Reference image alone (helmets close, faces morph, colors shift) | **Numbered 6-panel sheets** (Nano Banana 3 / GPT Image / Diko grids) paired with **Verbal Drift-Lock Cards** rewritten verbatim in Block 2 of every chapter |
-| **Pre-Generation QA** | Manual proofreading (burning credits on 63-cut prompts or timeline gaps) | **Zero-dependency `scripts/lint_prompt.py`** mechanically catching cut-density overflow (>25–32 shots/45s), timeline gaps/overlaps, >45s overruns, `"same as above"` shortcuts, BGM conflicts, and `@AssetName` mismatches BEFORE spending a dollar |
+| **Pre-Generation QA** | Manual proofreading (burning credits on 63-cut prompts or timeline gaps) | **Zero-dependency `scripts/lint_prompt.py`** linting **Fountain scripts** (unfilmable thoughts, camera leaks, parenthetical crutches), **Kling 4-Block** (cut-density overflow, timeline gaps, >45s, `"same as above"`, BGM conflicts), and **Seedance V8** (`@AssetName` exact checks) |
 | **Post-Take Economics** | Ad-hoc notes mixing USD & platform credits | **`scripts/production_ledger.py`** tracking takes, keep rate %, bad timecodes, hours, USD spend, and platform upscale credits in separate columns |
-| **Cross-Agent Support** | Single-agent path assumptions | First-class **`CLAUDE.md` + `AGENTS.md` + `agents/openai.yaml`** and preset installer for **Claude Code, Codex/Antigravity, Cursor, and project-local** workspaces |
+| **Cross-Agent & Marketplace** | Single-agent path assumptions | Native **Claude Code & Codex plugin marketplace manifests**, `CLAUDE.md`, `AGENTS.md`, `scripts/check_skills.py --strict`, and preset `scripts/install.py` |
 
 ---
 
@@ -23,7 +24,7 @@ Turn any story idea, character sheet, or action sequence into a disciplined, mul
 
 ```mermaid
 flowchart LR
-    S["1. Story & <=45s Chapters\n(film-screenwriter)\n[User Approval Gate]"] --> A["2. Character Sheets, Drift-Locks\n& Start/End Keyframes\n(film-art-assets)\n[Gate 3 Risky-Asset QA]"]
+    S["1. Story, Fountain Script & <=45s Chapters\n(film-screenwriter)\n[User Approval Gate + Fountain Lint]"] --> A["2. Character Sheets, Drift-Locks\n& Start/End Keyframes\n(film-art-assets)\n[Gate 3 Risky-Asset QA]"]
     A --> D["3. Blocking, Fights & Shot List\n(film-director)\n[Gates 1 & 2 Shot QA]"]
     D --> P["4. Video Prompts + Linting\n(film-kling / film-seedance)\n[lint_prompt.py + Gate 4 QA]"]
     P --> R["5. Timecoded Dailies & Ledger\n(film-post-review)\n[List ONLY Bad Timecodes]"]
@@ -37,7 +38,7 @@ flowchart LR
 | Skill | Role | Core Responsibilities |
 | --- | --- | --- |
 | [`ai-film-director`](.agents/skills/ai-film-director/SKILL.md) | **Chief Director / Showrunner** | Triage, multi-department routing, chapter chaining, manual-generation-by-default safety, opt-in IP-safe anonymization, QA gate dispatch |
-| [`film-screenwriter`](.agents/skills/film-screenwriter/SKILL.md) | **Screenwriter & Chapter Architect** | Visual-only screenwriting red lines, 8-step format scaling, <=45s continuous chapter splitting, Tier A/B/C asset-driven Story DNA |
+| [`film-screenwriter`](.agents/skills/film-screenwriter/SKILL.md) | **Master Screenwriter & Chapter Architect** | Three-Layer Premise Stack, Truby 7/22 Organic Anatomy & Four-Corner Opposition, Character/Conflict Escalation, Scene & Subtextual Dialogue Craft, Genre Anatomy, Series Engines, Japanese *Kishōtenketsu*, Fountain `.fountain` output, <=45s chapter splitting, Tier A/B/C Story DNA |
 | [`film-director`](.agents/skills/film-director/SKILL.md) | **Director & Fight Choreographer** | 180° screen-side locks, speaker/listener acting, ~15–22 shots/45s combat pacing, body-to-body distance, fighter-anchored light trails, 3-pass Shot Review |
 | [`film-art-assets`](.agents/skills/film-art-assets/SKILL.md) | **Art Dept & Visual Asset Bible** | Nano Banana 3 numbered 6-panel sheets, Diko 3:4 & 16:9 turnarounds, Verbal Drift-Lock Cards, Start+End chapter keyframe chaining, single-frame repair |
 | [`film-kling`](.agents/skills/film-kling/SKILL.md) | **Kling 4.5 Prompt Specialist** | 4-Block Storyboard Skeleton (0.5s shot lists), optional 11-Section Sakuga format, Start/End & First-Frame I2V + T2V, mandatory BGM-off / clean-canvas defaults |
@@ -48,13 +49,26 @@ flowchart LR
 
 ## Installation
 
-### Option 1: One-Line Agent Install Prompt
+### Option 1: Plugin Marketplace (Claude Code & Codex)
+
+**Claude Code:**
+```text
+/plugin marketplace add bhanupsc-thakur/ai-film-director
+/plugin install ai-film-director@ai-film-director-marketplace
+```
+
+**Codex CLI / Desktop:**
+```bash
+codex plugin marketplace add bhanupsc-thakur/ai-film-director
+```
+
+### Option 2: One-Line Agent Install Prompt
 
 Paste this to **Claude Code**, **Codex**, **Antigravity**, or **Cursor**:
 
 > Clone `https://github.com/bhanupsc-thakur/ai-film-director`, run `scripts/install.py` to install all 7 skills into my agent skill directory, verify 7/7 pass with `--check`, and report the installed path.
 
-### Option 2: Zero-Dependency CLI Installer (Python 3.9+ stdlib only)
+### Option 3: Zero-Dependency CLI Installer (Python 3.9+ stdlib only)
 
 ```bash
 git clone https://github.com/bhanupsc-thakur/ai-film-director.git
@@ -96,9 +110,12 @@ python3 scripts/init_project.py ./ash-courier \
 
 Creates `00_overview/` through `09_master/`, `production-bible.md`, chained `chapters.json` (`CH02.start_frame_ref == CH01.end_frame_ref`), `characters.json`, and `production-ledger.csv`. Re-running never overwrites existing records.
 
-### 2. Lint Video Prompts Before Spending Credits (`scripts/lint_prompt.py`)
+### 2. Lint Scripts & Video Prompts Before Spending Credits (`scripts/lint_prompt.py`)
 
 ```bash
+# Lint a Fountain (.fountain) screenplay for visual-only craft & format hygiene
+python3 scripts/lint_prompt.py --mode fountain examples/ash-courier-ch4.fountain
+
 # Lint a Start+End chained Kling 4.5 4-Block prompt
 python3 scripts/lint_prompt.py --mode kling --chained examples/kling-4block-anime-fight.txt
 
@@ -112,14 +129,9 @@ python3 scripts/lint_prompt.py --mode seedance \
 ```
 
 Mechanically catches:
-- Missing 4-Block or Seedance V8 headers
-- Duration overruns (>45s) or mismatch between header duration and final timestamp
-- Half-second timeline gaps, overlaps, backwards intervals, or non-zero start
-- **Cut-density overflow** (warns >25, errors >32 equivalent shots per 45s — preventing the *"63 cuts in 45s"* trap)
-- Lazy shortcuts (`"same as above"`, `"ditto"`, unresolved placeholders) & thin character blocks
-- Missing BGM-off / no-UI guardrails or conflicting music drops inside shot lines
-- Missing Start/End frame locks in `--chained` mode
-- Misspelled, missing, duplicate, or unapproved `@AssetName` references in Seedance V8
+- **Fountain scripts**: missing scene headings, `"we see"` / `"we hear"` / camera leaks inside spec scripts, unfilmable interiority (`"realizes"`, `"secretly thinks"`), emotional/bloated parenthetical crutches
+- **Kling 4-Block**: missing blocks, >45s overruns, timeline gaps/overlaps, **cut-density overflow** (warns >25, errors >32 equivalent shots/45s — preventing the *"63 cuts in 45s"* trap), `"same as above"` shortcuts, BGM-off conflicts, missing Start/End chain locks
+- **Seedance V8**: missing V8 blocks, misspelled/missing/duplicate/unapproved `@AssetName` tags, `@Asset` leaks into shot prose
 
 ### 3. Track Takes, Keep Rate, Bad Timecodes & Spend (`scripts/production_ledger.py`)
 
@@ -129,7 +141,7 @@ python3 scripts/production_ledger.py add \
   --ledger ./ash-courier/production-ledger.csv \
   --chapter CH04 --take 1 --model "Kling 4.5 Preview" \
   --duration-s 18 --status reject --cost-usd 1.25 --hours 0.20 \
-  --bad-timecodes "0:07.0-0:08.0 blade pierced without stopping; 0:09.0 helmet closed" \
+  --bad-timecodes "0:07.0-0:08.5 blade pierced without stopping; 0:09.0 helmet closed" \
   --notes "Reinforced body-to-body stop & OPEN-FACED helmet lock"
 
 # Log final 4K upscale separately in platform credits (never mixed with USD)
@@ -143,12 +155,21 @@ python3 scripts/production_ledger.py summary --ledger ./ash-courier/production-l
 python3 scripts/production_ledger.py bad-timecodes --ledger ./ash-courier/production-ledger.csv
 ```
 
+### 4. Validate Skill Compliance & Links (`scripts/check_skills.py`)
+
+```bash
+python3 scripts/check_skills.py --strict
+```
+
+Enforces `agentskills.io` & Codex rules across all 7 skills: matching kebab-case names, `description <= 1024` chars, `"Use when"` trigger clauses, lean `SKILL.md` size, valid `agents/openai.yaml`, and zero broken relative links.
+
 ---
 
 ## Original Worked Examples (`examples/`)
 
 All bundled examples use **100% original characters and scenes** (zero copyrighted IP) and are continuously verified in CI:
 
+- [`examples/ash-courier-ch4.fountain`](examples/ash-courier-ch4.fountain) — Visual-only Fountain screenplay chapter that flows directly into the Kling 4-Block anime duel below (passes `lint_prompt.py --mode fountain`)
 - [`examples/character-sheet-lock-card.md`](examples/character-sheet-lock-card.md) — Nano Banana 3 numbered 6-panel character sheet prompt + paired Verbal Drift-Lock Card
 - [`examples/kling-4block-anime-fight.txt`](examples/kling-4block-anime-fight.txt) — 18s chained anime duel finale using the 4-Block Skeleton (passes `lint_prompt.py --mode kling --chained`)
 - [`examples/kling-4block-dialogue.txt`](examples/kling-4block-dialogue.txt) — 10s live-action nocturnal station dialogue scene using the 4-Block Skeleton (passes `lint_prompt.py --mode kling`)
@@ -158,20 +179,23 @@ All bundled examples use **100% original characters and scenes** (zero copyright
 
 ## Example Prompts to Drive the Crew
 
-1. **Lock Story & Chapters First**:
-   > *"AI Film Director: turn this concept into a 3-minute original anime duel split into <=45s continuous chapters. Give me the story and chapter breakdown first and wait for my OK."*
-2. **Lock Character Sheets & Drift Cards**:
+1. **Lock Premise, Fountain Script & Chapters First**:
+   > *"AI Film Director: build our Three-Layer Premise Stack, Truby 7-step spine, and a 3-minute original anime duel split into <=45s continuous chapters in `.fountain` format. Wait for my OK before generating assets."*
+2. **Doctor Weak Dialogue or Saggy Act 2**:
+   > *"Use `film-screenwriter` to audit this scene's value turn, fix on-the-nose dialogue so it passes the Cover-the-Names test, and check Truby's 6 middle-act components."*
+3. **Lock Character Sheets & Drift Cards**:
    > *"Keep our approved story and generate Nano Banana 3 6-panel character sheet prompts + Verbal Drift-Lock Cards for both fighters, plus Start/End keyframe prompts for Chapters 1–4."*
-3. **Compile & Lint Kling 4.5 Prompts**:
-   > *"Keep our confirmed shots and character drift-locks. Write Chapter 2 as a Kling 4.5 4-Block Storyboard prompt with Start/End frame chaining, no BGM, and lint it with `scripts/lint_prompt.py`."*
-4. **Surgical Post-Take Dailies Review**:
-   > *"Audit Take #3 of Chapter 2 for action continuity, character consistency, and audio. List ONLY the bad timecodes with the minimal surgical fix."*
+4. **Compile & Lint Kling 4.5 Prompts**:
+   > *"Keep our confirmed shots and character drift-locks. Write Chapter 4 as a Kling 4.5 4-Block Storyboard prompt with Start/End frame chaining, no BGM, and lint it with `scripts/lint_prompt.py`."*
+5. **Surgical Post-Take Dailies Review**:
+   > *"Audit Take #3 of Chapter 4 for action continuity, character consistency, and audio. List ONLY the bad timecodes with the minimal surgical fix."*
 
 ---
 
 ## Running Tests Locally
 
 ```bash
+python3 scripts/check_skills.py --strict
 python3 -m unittest discover -s tests -v
 ```
 
@@ -179,4 +203,4 @@ python3 -m unittest discover -s tests -v
 
 ## Attribution & License
 
-Released under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for credits to Diko (`zhaidike123456ai-ux/diko-ai-film-director` and `asset-story-video-director`) and Ronin (`@DeRonin_`).
+Released under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for credits to Diko (`zhaidike123456ai-ux/diko-ai-film-director` and `asset-story-video-director`), Ronin (`@DeRonin_`), and Terry (`jtydhr88/screenwriting-skills`).

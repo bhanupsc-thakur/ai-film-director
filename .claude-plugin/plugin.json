@@ -1,0 +1,22 @@
+{
+  "name": "ai-film-director",
+  "description": "Modular 7-skill AI Film Director crew: Chief Director, Master Screenwriter (Egri/McKee/Truby/Kishotenketsu/Fountain), Director & Fight Choreographer, Art & Character Drift-Locks, Kling 4.5 4-Block & Sakuga prompts, Seedance V8 A/B cards, and Post-Production Dailies/4K Upscaling.",
+  "version": "1.1.0",
+  "author": {
+    "name": "bhanupsc-thakur"
+  },
+  "homepage": "https://github.com/bhanupsc-thakur/ai-film-director",
+  "license": "MIT",
+  "keywords": [
+    "ai-film",
+    "screenwriting",
+    "dramaturgy",
+    "fountain",
+    "storyboarding",
+    "kling",
+    "seedance",
+    "filmmaking",
+    "agent-skills"
+  ],
+  "skills": "./.agents/skills"
+}

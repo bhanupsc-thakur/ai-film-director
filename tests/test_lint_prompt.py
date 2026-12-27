@@ -91,6 +91,31 @@ No music, no subtitles.
         self.assertIn("UNAPPROVED_ASSET", codes)
         self.assertIn("MISSING_ASSET", codes)
 
+    def test_bundled_fountain_example_passes_cleanly(self) -> None:
+        fountain_text = (REPO_ROOT / "examples" / "ash-courier-ch4.fountain").read_text(encoding="utf-8")
+        report = lint_prompt.lint_fountain(fountain_text)
+        self.assertTrue(report.passed, msg=str(report.issues))
+        self.assertEqual(report.issues, [], msg=str(report.issues))
+        self.assertEqual(report.stats["scene_headings"], 1)
+        self.assertEqual(report.stats["chapter_headers"], 1)
+
+    def test_fountain_catches_camera_leaks_interiority_and_parentheticals(self) -> None:
+        bad_script = """EXT. ALLEY - NIGHT
+
+We see KAEL standing in the rain. He realizes he made a terrible mistake.
+Camera pans slowly across his face.
+
+KAEL
+(angrily masking his panic)
+I told you never to come back.
+"""
+        report = lint_prompt.lint_fountain(bad_script)
+        codes = {i.code for i in report.issues}
+        self.assertFalse(report.passed)
+        self.assertIn("SPEC_CAMERA_LEAK", codes)
+        self.assertIn("UNFILMABLE_INTERIORITY", codes)
+        self.assertIn("PARENTHETICAL_CRUTCH", codes)
+
 
 if __name__ == "__main__":
     unittest.main()

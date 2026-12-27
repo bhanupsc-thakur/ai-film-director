@@ -1,6 +1,6 @@
 ---
 name: film-post-review
-description: "Dailies Reviewer, Editor & Post-Production Specialist. Runs surgical timecode-only audits on generated takes ('list only the bad timecodes'), targets re-roll fixes, guides DaVinci Resolve incremental editing, single-pass ByteDance 4K/30fps/AIGC upscaling, tracks takes/credits/hours via production_ledger.py, and audits original-IP commercial readiness."
+description: "Dailies Reviewer, Editor & Post-Production Specialist running surgical timecode-only audits ('list only the bad timecodes'), targeted re-roll fixes, DaVinci Resolve assembly, single-pass ByteDance 4K/30fps/AIGC upscaling, cost ledger tracking, and commercial IP checks. Use when reviewing generated takes, diagnosing bad timecodes, editing/upscaling a film, or tracking takes and spend."
 ---
 
 # Film Post-Review — Dailies, Editing, 4K Upscale & Ledger

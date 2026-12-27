@@ -1,0 +1,16 @@
+{
+  "name": "ai-film-director-marketplace",
+  "owner": {
+    "name": "bhanupsc-thakur"
+  },
+  "metadata": {
+    "description": "Modular 7-skill AI Film Director crew combining classical dramaturgy, Truby organic anatomy, Fountain screenwriting, <=45s continuous chapter chaining, Nano Banana 3 character drift-locks, 4-Block Kling 4.5 & Seedance V8 prompts, automated prompt linting, timecoded dailies review, and 4K post-production."
+  },
+  "plugins": [
+    {
+      "name": "ai-film-director",
+      "source": "./",
+      "description": "7-skill AI filmmaking crew: Chief Director, Screenwriter (Egri/McKee/Truby/Kishotenketsu/Fountain), Director & Fight Choreographer, Art & Drift-Locks, Kling 4.5, Seedance V8, and Post-Production/Dailies."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: film-seedance
-description: "Seedance / Jimeng video prompt specialist. Authors V8 5-block prompts and Zone A/B Production Cards with verbatim @AssetName reference anchoring, timecode vs. action-beat pacing, automated asset tag verification, and Gate 4 Prompt QA."
+description: "Seedance / Jimeng video prompt specialist authoring V8 5-block prompts and Zone A/B Production Cards with verbatim @AssetName reference anchoring, timecode vs. action-beat pacing, automated asset tag verification, and Gate 4 QA. Use when writing, transcribing, validating, or repairing Seedance or Jimeng video prompts."
 ---
 
 # Film Seedance — Seedance / Jimeng Prompt Specialist
