@@ -33,3 +33,7 @@ jobs:
         run: |
           python3 scripts/install.py --dest /tmp/test-ai-film-skills
           python3 scripts/install.py --dest /tmp/test-ai-film-skills --check
+      - name: Smoke-test web/API bundle exporter
+        run: |
+          python3 scripts/export_bundle.py --preset full --out /tmp/ai-film-director-full.md
+          python3 scripts/export_bundle.py --preset full --no-refs --stats-only

@@ -22,7 +22,10 @@ SKILL_NAMES = (
 
 TARGET_PRESETS = {
     "claude": Path.home() / ".claude" / "skills",
+    "claude-project": Path.cwd() / ".claude" / "skills",
     "agents": Path.home() / ".agents" / "skills",
+    "gemini": Path.home() / ".gemini" / "skills",
+    "gemini-project": Path.cwd() / ".gemini" / "skills",
     "cursor": Path.home() / ".cursor" / "skills",
     "project": Path.cwd() / ".agents" / "skills",
 }
@@ -169,7 +172,9 @@ def resolve_destination(target: str | None, dest: Path | None) -> Path:
         return dest
     if target:
         return TARGET_PRESETS[target]
-    raise ValueError("Specify --target <claude|agents|cursor|project> or --dest <path>.")
+    raise ValueError(
+        "Specify --target <claude|claude-project|agents|gemini|gemini-project|cursor|project> or --dest <path>."
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -179,7 +184,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--target",
         choices=sorted(TARGET_PRESETS),
-        help="Preset skill directory: claude (~/.claude/skills), agents (~/.agents/skills), cursor (~/.cursor/skills), or project (./.agents/skills).",
+        help=(
+            "Preset skill directory: claude (~/.claude/skills), claude-project (./.claude/skills), "
+            "agents (~/.agents/skills), gemini (~/.gemini/skills), gemini-project (./.gemini/skills), "
+            "cursor (~/.cursor/skills), or project (./.agents/skills)."
+        ),
     )
     parser.add_argument("--dest", type=Path, help="Custom parent directory for the skill folders.")
     parser.add_argument(

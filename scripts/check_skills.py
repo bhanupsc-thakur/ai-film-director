@@ -107,7 +107,16 @@ def run_checks(repo_root: Path = REPO_ROOT) -> tuple[int, list[str], list[str]]:
         for ref in refs:
             check_links(ref, repo_root, errors)
 
-    for root_md in ("README.md", "AGENTS.md", "CLAUDE.md", "SKILL.md", "THIRD_PARTY_NOTICES.md"):
+    for root_md in (
+        "README.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "SKILL.md",
+        "THIRD_PARTY_NOTICES.md",
+        "llms.txt",
+        ".github/copilot-instructions.md",
+    ):
         candidate = repo_root / root_md
         if candidate.is_file():
             check_links(candidate, repo_root, errors)

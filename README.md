@@ -1,8 +1,20 @@
 # AI Film Director
 
-**A modular 7-skill AI filmmaking crew + deterministic CLI toolkit for Claude Code, Codex, Antigravity, and Cursor.**
+**A modular 7-skill AI filmmaking crew + deterministic CLI toolkit built to run natively on Claude, Google Gemini, OpenAI, Cursor, and GitHub Copilot (CLI, IDE, Web UI, or raw API).**
 
-Turn any story idea, character sheet, or action sequence into a disciplined, multi-chapter film production pipeline—combining **Diko's** multi-agent film crew & QA gates, **DeRonin's** battle-tested 4-Block Kling 4.5 workflow & 4K post-production, and **`screenwriting-skills` dramaturgy** (Egri, McKee, Truby 7/22 organic anatomy, Cron's third rail, Genre Anatomy, Japanese *Kishōtenketsu*, Series Engines, and Fountain `.fountain` screenplays)—backed by **automated screenplay & prompt linting**, **skill compliance checks**, and **take/cost ledger tracking**.
+Turn any story idea, character sheet, or action sequence into a disciplined, multi-chapter film production pipeline—combining **Diko's** multi-agent film crew & QA gates, **DeRonin's** battle-tested 4-Block Kling 4.5 workflow & 4K post-production, and **`screenwriting-skills` dramaturgy** (Egri, McKee, Truby 7/22 organic anatomy, Cron's third rail, Genre Anatomy, Japanese *Kishōtenketsu*, Series Engines, and Fountain `.fountain` screenplays)—backed by **automated screenplay & prompt linting**, **skill compliance checks**, **standalone Web/API prompt bundles**, and **take/cost ledger tracking**.
+
+---
+
+## Works With Every Major LLM Provider
+
+| Provider / Surface | Native Entry / Integration | Install / Usage |
+| --- | --- | --- |
+| **Anthropic Claude Code** | [`CLAUDE.md`](CLAUDE.md), [`.claude-plugin/`](.claude-plugin/plugin.json) | `/plugin marketplace add bhanupsc-thakur/ai-film-director` or `python3 scripts/install.py --target claude` |
+| **OpenAI Codex / ChatGPT Desktop** | [`AGENTS.md`](AGENTS.md), [`.codex-plugin/`](.codex-plugin/plugin.json), `agents/openai.yaml` | `codex plugin marketplace add bhanupsc-thakur/ai-film-director` or `python3 scripts/install.py --target agents` |
+| **Google Gemini CLI & Antigravity** | [`GEMINI.md`](GEMINI.md), [`AGENTS.md`](AGENTS.md), `.agents/skills/` | `python3 scripts/install.py --target gemini` (Gemini CLI) or `--target agents` (Antigravity) |
+| **Cursor & GitHub Copilot** | [`.github/copilot-instructions.md`](.github/copilot-instructions.md), `.agents/skills/` | `python3 scripts/install.py --target cursor` (or open cloned repo directly) |
+| **Claude Projects / Gemini Gems / Custom GPTs / Raw APIs** | [`llms.txt`](llms.txt) + [`scripts/export_bundle.py`](scripts/export_bundle.py) | Export single-file role packs (`--preset writer|kling|seedance|full`, `--no-refs`) to upload or pass as `system` prompt |
 
 ---
 
@@ -16,7 +28,7 @@ Turn any story idea, character sheet, or action sequence into a disciplined, mul
 | **Character Consistency** | Reference image alone (helmets close, faces morph, colors shift) | **Numbered 6-panel sheets** (Nano Banana 3 / GPT Image / Diko grids) paired with **Verbal Drift-Lock Cards** rewritten verbatim in Block 2 of every chapter |
 | **Pre-Generation QA** | Manual proofreading (burning credits on 63-cut prompts or timeline gaps) | **Zero-dependency `scripts/lint_prompt.py`** linting **Fountain scripts** (unfilmable thoughts, camera leaks, parenthetical crutches), **Kling 4-Block** (cut-density overflow, timeline gaps, >45s, `"same as above"`, BGM conflicts), and **Seedance V8** (`@AssetName` exact checks) |
 | **Post-Take Economics** | Ad-hoc notes mixing USD & platform credits | **`scripts/production_ledger.py`** tracking takes, keep rate %, bad timecodes, hours, USD spend, and platform upscale credits in separate columns |
-| **Cross-Agent & Marketplace** | Single-agent path assumptions | Native **Claude Code & Codex plugin marketplace manifests**, `CLAUDE.md`, `AGENTS.md`, `scripts/check_skills.py --strict`, and preset `scripts/install.py` |
+| **Cross-Provider Portability** | Single-agent path assumptions | **`CLAUDE.md` + `GEMINI.md` + `AGENTS.md` + Copilot + `llms.txt` + `export_bundle.py` + Claude/Codex plugin marketplaces + `check_skills.py --strict`** |
 
 ---
 
@@ -64,7 +76,7 @@ codex plugin marketplace add bhanupsc-thakur/ai-film-director
 
 ### Option 2: One-Line Agent Install Prompt
 
-Paste this to **Claude Code**, **Codex**, **Antigravity**, or **Cursor**:
+Paste this to **Claude Code**, **Codex**, **Gemini CLI**, **Antigravity**, or **Cursor**:
 
 > Clone `https://github.com/bhanupsc-thakur/ai-film-director`, run `scripts/install.py` to install all 7 skills into my agent skill directory, verify 7/7 pass with `--check`, and report the installed path.
 
@@ -74,16 +86,18 @@ Paste this to **Claude Code**, **Codex**, **Antigravity**, or **Cursor**:
 git clone https://github.com/bhanupsc-thakur/ai-film-director.git
 cd ai-film-director
 
-# Install for Claude Code (~/.claude/skills)
-python3 scripts/install.py --target claude
+# Personal install by provider:
+python3 scripts/install.py --target claude          # ~/.claude/skills
+python3 scripts/install.py --target agents          # ~/.agents/skills (Codex / Antigravity)
+python3 scripts/install.py --target gemini          # ~/.gemini/skills (Gemini CLI)
+python3 scripts/install.py --target cursor          # ~/.cursor/skills
 
-# Or Codex / Antigravity (~/.agents/skills)
-python3 scripts/install.py --target agents
+# Project-local install inside a cloned repo:
+python3 scripts/install.py --target claude-project  # ./.claude/skills
+python3 scripts/install.py --target gemini-project  # ./.gemini/skills
+python3 scripts/install.py --target project         # ./.agents/skills
 
-# Or Cursor (~/.cursor/skills)
-python3 scripts/install.py --target cursor
-
-# Or any custom / project-local directory
+# Or any custom directory:
 python3 scripts/install.py --dest "/path/to/my-film/.agents/skills"
 
 # Verify 7/7 installed files match byte-for-byte (read-only)
@@ -94,6 +108,25 @@ python3 scripts/install.py --target claude --update
 ```
 
 > **Note**: Do NOT manually copy the root `SKILL.md` into your skill directory as an 8th skill—`scripts/install.py` installs the 7 sibling directories under `.agents/skills/` cleanly.
+
+### Option 4: Claude Projects, Gemini Gems, Custom GPTs & Raw APIs (No CLI Needed)
+
+Use [`llms.txt`](llms.txt) directly with web-connected models, or export clean standalone Markdown packs with [`scripts/export_bundle.py`](scripts/export_bundle.py):
+
+```bash
+# Export the complete 7-skill crew + all references into one uploadable Markdown file
+python3 scripts/export_bundle.py --preset full --out ai-film-director-full.md
+
+# Export a focused role pack (writer, director, art, kling, seedance, or post)
+python3 scripts/export_bundle.py --preset writer --out screenwriter-pack.md
+python3 scripts/export_bundle.py --preset kling --out kling-crew-pack.md
+
+# Compact SKILL.md-only pack for tight Custom GPT / system-prompt limits
+python3 scripts/export_bundle.py --preset full --no-refs --out core-only.md
+
+# Check char / byte / approximate token size before uploading
+python3 scripts/export_bundle.py --preset full --stats-only
+```
 
 ---
 
@@ -161,7 +194,7 @@ python3 scripts/production_ledger.py bad-timecodes --ledger ./ash-courier/produc
 python3 scripts/check_skills.py --strict
 ```
 
-Enforces `agentskills.io` & Codex rules across all 7 skills: matching kebab-case names, `description <= 1024` chars, `"Use when"` trigger clauses, lean `SKILL.md` size, valid `agents/openai.yaml`, and zero broken relative links.
+Enforces `agentskills.io` & Codex rules across all 7 skills: matching kebab-case names, `description <= 1024` chars, `"Use when"` trigger clauses, lean `SKILL.md` size, valid `agents/openai.yaml`, and zero broken relative links across `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `llms.txt`, Copilot instructions, and all skills.
 
 ---
 

@@ -21,7 +21,8 @@ Quality in AI filmmaking fails silently when the same reasoning pass that wrote 
    python3 scripts/lint_prompt.py --mode kling path/to/prompt.txt
    ```
    Fix all hard lint errors before spending subagent review tokens.
-5. **Keep deliverables clean.** Deliver the final approved draft cleanly to the user. Only show full gate logs when the user asks for an audit or review report. If an environment cannot spawn subagents, explicitly label the draft *"Linted & self-checked (independent subagent QA unavailable in current runtime)"*—never claim independent QA passed when it did not run.
+5. **Keep deliverables clean.** Deliver the final approved draft cleanly to the user. Only show full gate logs when the user asks for an audit or review report.
+6. **Single-agent / web-chat fallback (Claude Projects, Gemini Gems, Custom GPTs, raw APIs).** If the active LLM runtime cannot spawn isolated subagents or run shell scripts, perform a dedicated second-pass **Blind Read** directly against the defect rubric (and check the lint rules manually), fix every finding before finalizing, and label the output *"Self-checked (independent subagent QA & CLI linting unavailable in current runtime)"*—never claim independent QA ran when it did not.
 
 ## Standard Reviewer Output Format
 

@@ -63,6 +63,13 @@ class TestInstall(unittest.TestCase):
         with self.assertRaises(ValueError):
             install.install_skills(install.SOURCE_DIR / "nested")
 
+    def test_all_provider_target_presets_resolve(self) -> None:
+        expected = {"claude", "claude-project", "agents", "gemini", "gemini-project", "cursor", "project"}
+        self.assertEqual(set(install.TARGET_PRESETS.keys()), expected)
+        for key in expected:
+            resolved = install.resolve_destination(key, None)
+            self.assertTrue(resolved.name == "skills")
+
 
 if __name__ == "__main__":
     unittest.main()

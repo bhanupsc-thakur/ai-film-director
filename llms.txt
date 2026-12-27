@@ -1,0 +1,73 @@
+# AI Film Director (`bhanupsc-thakur/ai-film-director`)
+
+> Modular 7-skill AI filmmaking crew + deterministic Python stdlib CLI toolkit compatible with Claude (Claude Code / Projects / API), OpenAI (Codex / Custom GPTs / API), Google Gemini (Gemini CLI / Antigravity / Gems / API), Cursor, and GitHub Copilot.
+
+## Canonical Operating Rules
+- [AGENTS.md](AGENTS.md): Master routing table, manual-generation-by-default safety boundary, pipeline order, and QA gates.
+- [CLAUDE.md](CLAUDE.md): Claude Code quickstart and CLI commands.
+- [GEMINI.md](GEMINI.md): Gemini CLI & Antigravity quickstart and CLI commands.
+- [README.md](README.md): Full overview, installation presets, plugin marketplace commands, CLI reference, and examples.
+
+## The 7 Modular Skills (`.agents/skills/`)
+
+### 1. Chief Director / Orchestrator
+- [ai-film-director SKILL.md](.agents/skills/ai-film-director/SKILL.md): Triage, multi-department routing, chapter chaining, and manual-generation boundary.
+- [Project State & Asset UIDs](.agents/skills/ai-film-director/references/project-state.md): Folder layout (`00_overview`..`09_master`), canonical asset UIDs, and `chapters.json` handoffs.
+- [Subagent QA Gates](.agents/skills/ai-film-director/references/subagent-qa-gates.md): Independent First-Shot, Full-Board, Risky-Asset, and Prompt QA protocols (plus fresh-pass fallback for single-agent runtimes).
+- [IP-Safe Anonymization](.agents/skills/ai-film-director/references/ip-safe-anonymization.md): Opt-in Layer 1/2 descriptor mode and original-IP boundaries (OFF by default).
+
+### 2. Master Screenwriter & Chapter Architect
+- [film-screenwriter SKILL.md](.agents/skills/film-screenwriter/SKILL.md): Visual-only red lines, interactive approval gates, task-based dramaturgy router, and 8-step Accordion pipeline.
+- [Core Methodology](.agents/skills/film-screenwriter/references/core-methodology.md): Dramatic action, visual translation, dual-track pacing, runtime math, and memory checkpoints.
+- [Premise & Theme](.agents/skills/film-screenwriter/references/premise-and-theme.md): Three-Layer Premise Stack (Egri, McKee Controlling Idea, Truby Designing Principle), Cron's Third Rail, Story Nucleus, and Logline Stranger Test.
+- [Story Structure & Truby](.agents/skills/film-screenwriter/references/story-structure-and-truby.md): McKee value turns, 3-Act/BS2, Truby 7/22 organic steps, Four-Corner Opposition, and Japanese Kishotenketsu / non-Hollywood structures.
+- [Character & Conflict](.agents/skills/film-screenwriter/references/character-and-conflict.md): 3D character, Unity of Opposites, 4-level Antagonism Principle, rising vs. static/jumping conflict, and 14-point diagnostic.
+- [Scene & Dialogue Craft](.agents/skills/film-screenwriter/references/scene-and-dialogue-craft.md): McKee 5-step scene design, Enter Late / Leave Early, 12 Alternative Locations, props/dramatic irony, subtextual dialogue, trialogue, and Cover-the-Names test.
+- [Formats, Genre, Series & <=45s Chapters](.agents/skills/film-screenwriter/references/formats-and-chapters.md): <=45s continuous chapter chaining, Genre Anatomy quick-matrix, Series Engines & ledger episodes, and Fountain (`.fountain`) output contract.
+- [Asset-Driven Story DNA](.agents/skills/film-screenwriter/references/story-dna-and-types.md): Tier A/B/C asset routing and reference-video Story DNA abstraction.
+
+### 3. Director, Storyboarder & Fight Choreographer
+- [film-director SKILL.md](.agents/skills/film-director/SKILL.md): Blocking, shot table format, 180-degree spatial locks, and internal Shot Review gates.
+- [Camera, Blocking & Acting](.agents/skills/film-director/references/camera-blocking-acting.md): Spatial axis locks, speaker/listener beats, prop handoff chains, and sound-led sequencing.
+- [Fight & Anime Direction](.agents/skills/film-director/references/fight-and-anime-direction.md): ~15–22 shots/45s pacing, body-to-body distance, fighter-anchored light trails with 3–6f clash close-ups, hit-stops, and B&W impact frames.
+- [3-Pass Shot Review](.agents/skills/film-director/references/shot-review-protocol.md): Blind read + Script/Audio + Mute Visual + Cut-by-Cut continuity protocol.
+
+### 4. Art Department & Visual Asset Bible
+- [film-art-assets SKILL.md](.agents/skills/film-art-assets/SKILL.md): Character consistency, master lighting neutrality, and handoff contracts.
+- [Character Sheets & Drift-Locks](.agents/skills/film-art-assets/references/character-sheets-and-drift-locks.md): Nano Banana 3 numbered 6-panel sheets, Diko 3:4 & 16:9 turnarounds, and mandatory Verbal Drift-Lock Cards.
+- [Chapter Keyframes & Plates](.agents/skills/film-art-assets/references/chapter-keyframes-and-plates.md): Start+End chapter keyframe chaining, 16:9 empty scene plates, 9-grids, and single-frame repair.
+- [Asset Review](.agents/skills/film-art-assets/references/asset-review.md): Gate 3 visual asset audit criteria.
+
+### 5. Kling 4.5 Video Prompt Specialist
+- [film-kling SKILL.md](.agents/skills/film-kling/SKILL.md): T2V, First-Frame I2V, Start+End Chained I2V, 4-Block & Sakuga mode selection.
+- [4-Block Storyboard Skeleton](.agents/skills/film-kling/references/four-block-skeleton.md): `HEADER -> CHARACTERS -> FIXED RULES -> SHOT BY SHOT` timed to 0.5s with anti-blur and color-bleed fences.
+- [Sakuga & Causal Method](.agents/skills/film-kling/references/sakuga-and-causal-method.md): 5 cross-medium causal principles and optional 11-Section experimental 2D sakuga format.
+- [Timing, Sound & BGM-Off](.agents/skills/film-kling/references/timing-sound-and-bgm.md): 45s / 16k-token budget, mandatory BGM-off / clean-canvas defaults, and cross-clip audio boundaries.
+- [Kling Prompt QA](.agents/skills/film-kling/references/prompt-qa.md): Mechanical linting (`lint_prompt.py --mode kling`) + Gate 4 blind-read review.
+
+### 6. Seedance / Jimeng Prompt Specialist
+- [film-seedance SKILL.md](.agents/skills/film-seedance/SKILL.md): V8 5-block format, Zone A/B Production Cards, and verbatim `@AssetName` binding.
+- [V8 & A/B Cards](.agents/skills/film-seedance/references/v8-and-ab-cards.md): V8 template and strict Zone A / Zone B separation.
+- [Asset Anchoring & Sound](.agents/skills/film-seedance/references/asset-anchoring-and-sound.md): Verbatim tag syntax, face-model precedence, and timecode vs. action-beat selection.
+- [Seedance Prompt QA](.agents/skills/film-seedance/references/prompt-qa.md): Mechanical `@AssetName` linting + Gate 4 verification.
+
+### 7. Dailies Reviewer, Editor & 4K Post-Production
+- [film-post-review SKILL.md](.agents/skills/film-post-review/SKILL.md): Generate -> audit -> fix -> cut -> upscale loop.
+- [Timecoded Dailies Review](.agents/skills/film-post-review/references/timecoded-dailies-review.md): "List ONLY bad timecodes" surgical rework protocol, failure taxonomy, and partial-take salvage.
+- [Editing & 4K Upscale](.agents/skills/film-post-review/references/editing-and-4k-upscale.md): DaVinci Resolve incremental assembly, separate music mix, and single-pass ByteDance 4K / Standard / 30 FPS / AIGC upscaling (avoiding 60 FPS for anime).
+- [Cost Ledger & Commercial Readiness](.agents/skills/film-post-review/references/cost-ledger-and-commercial.md): Separate USD vs. platform credit tracking and Original-IP commercial clearance.
+
+## CLI Tools & Schemas (`scripts/`, `schemas/`)
+- [scripts/install.py](scripts/install.py): Zero-dep installer (`--target claude|claude-project|agents|gemini|gemini-project|cursor|project`, `--check`, `--update`).
+- [scripts/export_bundle.py](scripts/export_bundle.py): Compile standalone Markdown bundles for Claude Projects, Gemini Gems, Custom GPTs, and raw LLM APIs.
+- [scripts/lint_prompt.py](scripts/lint_prompt.py): Deterministic linter for `--mode fountain`, `--mode kling [--chained]`, and `--mode seedance [--assets ...]`.
+- [scripts/init_project.py](scripts/init_project.py): Non-destructive staged project scaffolder.
+- [scripts/production_ledger.py](scripts/production_ledger.py): Take, keep-rate, bad-timecode, USD, and platform-credit ledger.
+- [scripts/check_skills.py](scripts/check_skills.py): Strict `agentskills.io` / Codex / Claude compliance and link auditor.
+
+## Worked Original Examples (`examples/`)
+- [examples/ash-courier-ch4.fountain](examples/ash-courier-ch4.fountain): Original Fountain screenplay chapter.
+- [examples/character-sheet-lock-card.md](examples/character-sheet-lock-card.md): Nano Banana 3 6-panel sheet prompt + Verbal Drift-Lock Card.
+- [examples/kling-4block-anime-fight.txt](examples/kling-4block-anime-fight.txt): 18s Start+End chained anime fight prompt.
+- [examples/kling-4block-dialogue.txt](examples/kling-4block-dialogue.txt): 10s live-action dialogue prompt.
+- [examples/seedance-v8-ab-card.md](examples/seedance-v8-ab-card.md) & [examples/seedance-v8-zone-b.txt](examples/seedance-v8-zone-b.txt): Seedance V8 A/B Production Card.
