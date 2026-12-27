@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Director"
+  short_description: "Shot lists, blocking, 180-degree axis locks, acting beats, anime/combat choreography, and 3-pass Shot Review."
+  default_prompt: "Direct and storyboard this locked script into a shot-by-shot list with clear blocking, camera motion, pacing, and internal Shot Review."

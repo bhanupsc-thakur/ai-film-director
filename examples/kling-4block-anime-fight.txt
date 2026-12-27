@@ -1,0 +1,83 @@
+=== BLOCK 1: HEADER ===
+Kael, the Ash Courier, vs. Vorn, the Iron Warden (Original Concept). CHAPTER 4, PART 2: THE SHORT BLADE. An 18-second anime action sequence: crisp 2D cel animation, bold varied-weight ink lines, hard-edged two-tone cel shading, detailed hand-drawn key poses, cinematic sunset rim lighting, top-tier sakuga sharpness. Bound in heavy basalt dust at the cliff edge, Kael draws his chipped workshop chisel-blade, closes the gap in a low side-profile dash, clashes spark-for-spark body-to-body against the Warden's chest plate, forces the blade through the cracked hinge, and drives upward to snap the Warden's harness lock. It starts exactly on the start image and ends exactly on the end image. Sound effects and one short shout only; no music, no BGM, no subtitles, no text, no captions, no on-screen UI.
+
+=== BLOCK 2: CHARACTERS ===
+THE CHARACTERS LOOK EXACTLY AS IN THE START AND END IMAGES, IN EVERY SHOT, WIDE AND CLOSE, FROM THE FIRST FRAME TO THE LAST. Their designs never change, never simplify, and never switch to another version.
+
+KAEL (ASH COURIER — C01A_Kael_CharcoalCoat):
+- Body & build: lean, wiry young man in his early twenties, agile posture, a head shorter than Vorn.
+- Head & face (CRITICAL LOCK): messy short charcoal-black hair whipped by wind, sharp amber-gold eyes (left eye glowing pale cyan during charge), natural warm olive skin with soot smudge across the bridge of his nose and a fresh thin cut on his right cheekbone. ALWAYS bare-headed, NEVER wears a helmet or mask.
+- Outfit & palette: tattered charcoal canvas courier coat with scorched brass snaps and torn hem, slate-grey utility vest, pale ice-cyan arc conduits glowing faintly across his wrapped forearms (pale ice-cyan with white core — NEVER neon pink, NEVER purple), scuffed dark leather boots.
+- Hands & weapon placement: fingerless dark leather gloves; his mentor's short, plain, scratched iron chisel-blade (blade length equal to one hand, worn oak grip wrapped in frayed twine) sits in a leather holster at his RIGHT hip until drawn at 1.5s.
+- Condition: winded, shoulders heaving, knuckles bruised, dust clinging to coat sleeves.
+- Prohibitions: NEVER grows a cape, NEVER swaps to a long sword, NEVER changes face or hair length.
+
+VORN (IRON WARDEN — C02A_Vorn_OpenHelmPlate):
+- Body & build: tall, broad-shouldered veteran, towering a full head taller than Kael, heavy grounded silhouette.
+- Helmet & face (CRITICAL LOCK): brushed gunmetal-silver knight helmet with vertical ridge crest and narrow angular eye slits glowing deep ember-orange. THE HELMET IS OPEN-FACED IN EVERY SHOT: it covers ONLY his forehead, eyes, and nose bridge; his squared jaw, natural weathered warm tan skin, stern mouth, and short cropped grey-streaked beard are ALWAYS clearly visible below the brow guard. NEVER a closed full-face visor, NEVER bare-headed, NEVER a monster or dragon.
+- Outfit & palette: weathered gunmetal-silver layered plate armor with a riveted brass collar clasp across the sternum, heavy rounded pauldrons, thick crimson wool scarf knotted tight around his throat with one frayed tail whipping in the wind, riveted gauntlets. NO cape.
+- Condition: anchored on shattered basalt, brass sternum clasp already hair-line cracked from Chapter 3, ember sparks trailing weakly from his gauntlets.
+
+=== BLOCK 3: FIXED RULES ===
+POSITIONS, FIXED: Vorn is ALWAYS on the LEFT of the frame, Kael is ALWAYS on the RIGHT. Kael sprints and charges from right to left. The camera stays on Kael's side of the 180-degree line and NEVER crosses it, so they never swap screen sides.
+LOOK AND LOCATION: A fractured volcanic basalt headland overlooking black surf under a low amber-pink sunset sky, burning driftwood embers scattered on dark stone. At 7.0s the impact blasts a dense charcoal dust plume across the midground, dimming the rim light briefly until 12.5s when the upward slash shockwave clears the dust back to crisp sunset gold.
+NATURAL COLORS: The amber-pink sky must NOT tint human skin or fire. Both Kael's and Vorn's visible skin stays natural warm human skin tone — never purple, pink, magenta, or grey. All embers and sparks stay natural white-yellow core with yellow-orange flame and dark grey smoke. The only deep red/orange accents are Vorn's scarf and eye slits.
+SHARPNESS, NO BLUR: Every single frame is razor crisp like 1080p Blu-ray cel animation, with faces, beard, eyes, and armor rivets fully detailed even during the fastest dash. No motion blur, no smears over faces, no ghosting, no out-of-focus characters. Convey speed through sharp key poses, crisp radial/horizontal speed lines, and flying basalt chips.
+DISTANCE & CONTACT: Kael's chisel-blade is short — he NEVER strikes across empty space and his arm NEVER stretches. For the strike, Kael drives BODY TO BODY against Vorn, his right shoulder slammed directly into Vorn's chest plate, both fighters filling the frame.
+CAMERA & PACING: Camera stays kinetic (pushing in, racing beside Kael's profile, crash-zooming on grip/blade, whipping over shoulder) and NEVER repeats the same angle twice in a row. One clear tactical idea per beat across 9 disciplined shots (wave rhythm: stillness → draw → dash → resistance → crack → release → ringing stillness).
+EFFECTS & IMPACT DISCIPLINE: Crisp hard-edged hand-drawn anime effects: radial speed lines, yellow-white spark fountains at metal contact, pale ice-cyan micro-arcs crawling from Kael's forearm wraps into the iron blade, 2-frame HIT-STOP on contact, and 2-frame BLACK-AND-WHITE INK IMPACT FRAMES on the hinge break. No empty white or black flash frames longer than 3 frames.
+
+=== BLOCK 4: SHOT BY SHOT ===
+0-1.5s SAME FRAME as the start image, matching it EXACTLY.
+- CAMERA: Low three-quarter angle slightly below Kael's chest, held steady for the first 0.5s, then a slow tightening push-in.
+- COMPOSITION: Kael on the right half against the amber-pink sunset, ash drifting off his coat; Vorn's imposing silhouette anchored across the fractured basalt on the far left; the oak handle of the chisel-blade visible at Kael's right hip.
+- ACTION: Movement resumes in this same frame with no cut and no redraw: Kael's chest rises on one ragged inhale, dust flakes peel from his shoulders, his right fingers twitch open over the holster.
+- SOUND: Coastal wind roaring across stone, distant surf, Kael's ragged inhale.
+
+1.5-3.0s THE DRAW.
+- CAMERA: Medium close on Kael's right hip and gloved hand, then a sharp CRASH ZOOM onto the chisel-blade edge.
+- ACTION: Pose before: right fingers resting on the twine-wrapped oak grip at his right hip. Pose after: right hand whips the short iron blade low and forward, tip aimed screen-left toward Vorn.
+- DETAIL & VFX: Sunset gold flashes cleanly along the scratched iron bevel; a thin thread of pale ice-cyan sparks ripples from his wrist wrap onto the tang.
+- SOUND: Crisp dry scrape of iron sliding free of stitched leather.
+
+3.0-5.5s SIDE-PROFILE SPRINT INTO LOW DASH (NO WIDE SHOT).
+- CAMERA: Tight profile close-up on Kael's face and shoulders facing LEFT, camera racing smoothly beside him at eye level, then dropping lower as he tucks into a forward lunge.
+- ACTION: Kael launches into a hard sprint across basalt — teeth gritted, amber eyes locked ahead, left eye flaring pale cyan, soot-streaked cheek razor-sharp — then drops his right shoulder low and accelerates. Pale ice-cyan micro-arcs crackle along his forearm, a crisp ring shockwave ripples behind his coat, and in the final 0.4s Vorn's gunmetal chest plate and brass clasp rush into the left edge of frame.
+- BACKGROUND: Sunset sky and burning embers tear past horizontally as crisp hand-drawn speed lines; dark basalt shards kick up along the bottom edge of frame with every stride.
+- SOUND: Heavy pounding boot strikes on rock, wind tearing past ears, compressed air thump.
+
+5.5-7.0s VORN'S COUNTER-SWEEP & BLOCK.
+- CAMERA: Tight two-shot from a low angle between them (staying on Kael's side of the line).
+- ACTION: Vorn brings his heavy iron gauntlet down to crush Kael's advance; Kael pivots inside the swing, deflecting the gauntlet edge off his left forearm wrap so his right shoulder slams flush into Vorn's sternum.
+- VFX: Spray of yellow-white sparks; 2-frame HIT-STOP on the forearm deflection.
+- SOUND: Heavy iron slam, sharp metallic skid.
+
+7.0-8.5s BODY-TO-BODY IMPACT — BLADE STOPS DEAD.
+- CAMERA: Extreme low angle looking up at their locked torsos, both filling the frame.
+- ACTION: Kael drives the short chisel-blade tip directly into Vorn's cracked brass sternum clasp — and the blade STOPS DEAD against the thick plate, refusing to pierce easily.
+- VFX: Dense fountain of yellow-white sparks erupts toward lens; 2-frame BLACK-AND-WHITE INK IMPACT FRAMES; charcoal dust blasts outward dimming the rim light.
+- SOUND: Brutal resonant steel clang.
+
+8.5-10.5s THE PUSH & RESISTANCE.
+- CAMERA: Camera whips behind Kael's right shoulder looking past him into Vorn's face on screen-left.
+- ACTION: Kael clamps BOTH gloved hands over the oak grip, drives his shoulder harder into Vorn's chest, boots skidding backward grooves into the basalt, muscles shaking. Directly above the blade, Vorn's open-faced helmet stays firmly in place: his weathered natural tan jaw and grey-streaked beard tense in shock as his ember eye slits widen.
+- VFX: Pale ice-cyan arcs crawl down both of Kael's wrists into the flexing iron blade; sparks hiss continuously off the jammed tip.
+- SOUND: Screeching steel grinding against brass, skidding stone, Kael's strained shout: "Break!"
+
+10.5-12.0s THE HINGE CRACKS.
+- CAMERA: Extreme close-up filling the screen with the blade tip and riveted brass clasp.
+- ACTION: Under full body weight, white stress fractures race outward across the brass hinge like spiderwebbing glass — then the clasp snaps open and the short blade BITES IN cleanly.
+- VFX: 2-frame inverted BLACK-AND-WHITE IMPACT FRAME; sharp burst of bright orange sparks from the sheared rivet.
+- SOUND: High brittle snap like splitting ice followed by a deep metallic pop.
+
+12.0-14.5s THE UPWARD RELEASE SLASH.
+- CAMERA: Fast arc around Kael's right flank tilting upward with the rising blade (never crossing the 180-degree line).
+- ACTION: Pose before: Kael crouched body-to-body, both hands driving the blade at Vorn's sternum. Pose after: Kael explodes upright, ripping the blade diagonally upward toward Vorn's shoulder harness so the severed iron strap springs loose and Vorn staggers half a step back on screen-left.
+- VFX: Clean crescent slash arc of white-cyan light hangs for 3 frames behind the blade; Vorn's crimson scarf whips upward in the blast; a clean shockwave ring sweeps the dark dust plume away so golden-pink sunset floods back over the headland.
+- SOUND: Deep tearing metal shear, tight pressure boom, clatter of a fallen brass rivet on stone.
+
+14.5-18.0s FOLLOW-THROUGH INTO THE END FRAME.
+- CAMERA: Pulls back smoothly from the arc as brief slow motion eases into real time, settling cleanly into the END FRAME with subtle lingering camera breath.
+- ACTION: Momentum carries Kael's raised right arm high past Vorn's shoulder as he steps clear to screen-right and the last ash drifts down cleanly across the sunlit headland.
+- COMPOSITION, matching the end image EXACTLY: Vorn on the LEFT facing slightly right, heavy gunmetal plate scored with one glowing pale-orange sheared harness line across his chest, crimson scarf lifting behind his open-faced helmet (weathered jaw and cropped grey-streaked beard crisp and visible); Kael on the RIGHT in three-quarter back view beside him, right arm raised high holding the chipped chisel-blade, charcoal coat settling in the breeze; fractured basalt headland and clear amber-pink sunset horizon behind them.
+- SOUND: High delicate ringing fading into crisp coastal wind and silence.

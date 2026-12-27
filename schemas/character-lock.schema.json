@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bhanupsc-thakur/ai-film-director/schemas/character-lock.schema.json",
+  "title": "Character Sheet & Verbal Drift-Lock Card",
+  "type": "object",
+  "required": ["schema_version", "project_title", "characters"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "project_title": { "type": "string" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "uid",
+          "exact_asset_name",
+          "handle",
+          "tier",
+          "body_and_build",
+          "head_and_face_lock",
+          "outfit_and_palette",
+          "anti_drift_prohibitions"
+        ],
+        "properties": {
+          "uid": { "type": "string", "pattern": "^C[0-9]{2}[A-Z]?$" },
+          "exact_asset_name": { "type": "string", "minLength": 3 },
+          "handle": { "type": "string", "minLength": 1 },
+          "tier": { "type": "string", "enum": ["A", "B", "C"] },
+          "sheet_layout": {
+            "type": "string",
+            "enum": ["nb3_6panel", "diko_4panel_3x4", "wide_3panel_16x9", "face_model"]
+          },
+          "sheet_path": { "type": "string" },
+          "body_and_build": { "type": "string" },
+          "head_and_face_lock": { "type": "string" },
+          "outfit_and_palette": { "type": "string" },
+          "hands_and_weapon_placement": { "type": "string" },
+          "condition": { "type": "string" },
+          "anti_drift_prohibitions": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

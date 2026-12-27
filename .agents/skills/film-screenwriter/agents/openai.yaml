@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Screenwriter"
+  short_description: "Visual screenwriting, character arcs, dialogue, asset-driven Story DNA, and <=45s chapter splitting with approval gates."
+  default_prompt: "Turn my idea into a camera-shootable script split into continuous chapters (up to 45s each). Give me the story and chapter breakdown first and wait for my approval."

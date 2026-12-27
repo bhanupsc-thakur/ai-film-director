@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Post & Dailies"
+  short_description: "Timecode-only bad-take audits, surgical re-roll fixes, DaVinci Resolve assembly, 4K/30fps AIGC upscaling, and production ledger."
+  default_prompt: "Audit this generated take for action continuity, character consistency, and audio—list ONLY the bad timecodes with the minimal surgical prompt fix."

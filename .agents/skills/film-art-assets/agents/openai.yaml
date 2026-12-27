@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Art & Assets"
+  short_description: "Nano Banana 3 & GPT Image multi-panel character sheets, Verbal Drift-Lock Cards, scene plates, and Start/End chapter keyframes."
+  default_prompt: "Create a numbered multi-panel character reference sheet prompt plus a Verbal Drift-Lock Card for each character in our locked script."

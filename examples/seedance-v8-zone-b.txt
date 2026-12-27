@@ -1,0 +1,23 @@
+[STYLE LOCK]
+8 seconds, 16:9, grounded live-action nocturnal cinema. Quiet night-shift laundromat with fine condensation streaks along the glass entrance door and soft overhead fluorescent lighting; shadow detail stays clean across brushed steel machines. Natural fabric weight and subtle restrained performance. Only Mira appears inside the room.
+
+[REFERENCE ANCHORS]
+Visual Assets:
+<<@L01_Laundromat_Night>> — Scene reference for the night laundromat interior: glass entrance door on the right and row of front-loading steel washers flanking the laminate folding counter; inherit night color tone and practical lighting. Camera angle and framing are defined per shot below.
+<<@C01A_Mira_GreyWorkShirt>> — Multi-view character sheet for the same single person, Mira: round face, ear-length dark hair, pale grey short-sleeve work shirt. Maintain identical face and uniform across every angle.
+
+Mira stands behind the folding counter facing slightly left-of-center, right hand lifting one corner of a white cotton towel while her left hand holds the opposite corner flat.
+
+CLIP Night Shift | 8s | 2 Shots
+
+Shot 1
+[0-4s] 35mm locked medium shot positioned outside the folding counter at chest height angling toward Mira, with the rain-streaked glass entrance door visible in the right background. Mira begins folding the right corner of the towel smoothly to the left. At 2.0s, two quiet deliberate knocks tap against the glass door outside. On the first knock, her right hand halts mid-air holding the cloth; on the second knock at 3.0s, she lifts her eyes cleanly toward frame right without turning her torso. Cut just as her gaze locks on the door.
+
+Shot 2
+[4-8s] 85mm locked close-up from the washer end of the counter at eye level framing Mira's profile. She keeps her eyes directed frame right for one quiet measured breath, then lets her gaze drop slowly back down to the folding counter as her shoulders ease downward on a soft exhale. Hold on her downward profile to close.
+
+[SOUND DESIGN]
+Steady low mechanical hum of spinning front-loading washers bridges continuously across the cut; after the two quiet glass knocks in Shot 1, only the ambient washer hum remains. No background music (BGM) or score.
+
+[NEGATIVE]
+No dialogue, no background music, no subtitles, no on-screen text, no captions, no watermark. Do not render character-sheet grid lines, panel labels, or flat neutral studio backdrops inside the scene.

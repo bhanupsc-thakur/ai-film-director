@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Seedance"
+  short_description: "Seedance / Jimeng V8 5-block prompts, Zone A/B Production Cards, and automated verbatim @AssetName validation."
+  default_prompt: "Transcribe our approved storyboard into a Seedance V8 A/B Production Card with verified @AssetName bindings and lint it before delivery."

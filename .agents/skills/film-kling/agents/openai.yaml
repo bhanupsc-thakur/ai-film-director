@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Kling 4.5"
+  short_description: "Kling 4.5 Preview 4-Block Storyboard prompts (0.5s shot lists), Diko Sakuga method, BGM-off defaults, and automated linting."
+  default_prompt: "Keep our confirmed characters and storyboard shots and write a linted Kling 4.5 4-Block Storyboard prompt with half-second timing and no BGM."

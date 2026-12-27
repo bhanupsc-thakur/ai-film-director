@@ -1,0 +1,42 @@
+=== BLOCK 1: HEADER ===
+Elena, the night station inspector, and Rowan, the late passenger (Original Drama). CHAPTER 2, PART 1: THE EXPIRED TICKET. A 10-second live-action nocturnal cinema sequence: naturalistic 35mm film photography, fine subtle grain, cool sodium-blue mist outside frosted station glass contrasted against one warm brass desk lamp inside the booth, shallow natural depth of field, grounded restrained acting. Behind the ticket grille, Elena notices the smudged date stamp on Rowan's wet paper stub, pauses half a beat, and slides it back without raising her voice. Sound effects and one spoken line only; no music, no BGM, no subtitles, no text, no captions, no on-screen UI.
+
+=== BLOCK 2: CHARACTERS ===
+THE CHARACTERS LOOK EXACTLY AS IN THE REFERENCE SHEETS IN EVERY SHOT FROM THE FIRST FRAME TO THE LAST. Their faces, ages, and wardrobe never drift or simplify.
+
+ELENA (STATION INSPECTOR — C01A_Elena_WoolCoat):
+- Build & age: woman in her early forties, calm upright posture.
+- Head & face (CRITICAL LOCK): long narrow face, subtle crow's-feet at outer eye corners, dark hair streaked with silver pinned neatly into a low nape bun secured by a plain cedar comb, natural fair skin with subtle realistic texture. ALWAYS wears the low bun and cedar comb; NEVER loose hair, NEVER younger or smoothed plastic skin.
+- Wardrobe: structured dark burgundy wool station coat with a matte silver name badge pinned cleanly over her LEFT breast pocket, charcoal turtleneck collar underneath.
+
+ROWAN (PASSENGER — C02A_Rowan_RainTrench):
+- Visible mainly in foreground shoulder/hand and brief profile on screen-left: man in his thirties wearing a rain-darkened khaki cotton trench coat, bare chilled hands with slightly reddened knuckles. NEVER wears gloves, NEVER switches coat color.
+
+=== BLOCK 3: FIXED RULES ===
+POSITIONS, FIXED: Rowan stands outside the frosted window on screen-LEFT; Elena sits inside the ticket booth on screen-RIGHT. Camera remains on the passenger-side counter axis and NEVER crosses the 180-degree line.
+LOOK AND LOCATION: Quiet snowy commuter train booth at 11:40 PM. Cool blue-grey exterior station light filters through frosted glass on the left; one steady warm tungsten desk lamp inside the booth illuminates Elena's hands and the scratched oak counter.
+NATURAL COLORS: Cool exterior window light must NOT turn skin blue-grey; warm tungsten lamp casts gentle natural highlights on cheekbones and brass grille edges without orange oversaturation.
+SHARPNESS, NO BLUR: Natural optical cinema focus only (clean 50mm/85mm depth of field with tack-sharp focus on the active eye or fingers). Zero artificial motion blur, zero facial warping, zero ghosting.
+CAMERA & PACING: Restrained, quiet observational camera with two deliberate motivated cuts across 4 beats; let silence and micro-acting carry tension.
+
+=== BLOCK 4: SHOT BY SHOT ===
+0-2.5s THE WET TICKET.
+- CAMERA: Locked 85mm tight close-up angled slightly downward over the oak counter beside the brass ticket grille.
+- COMPOSITION: Damp cream paper ticket stub lying face-up in the warm tungsten pool; Rowan's chilled fingers rest near the left edge of the ticket; Elena's right thumb and index finger pin the right corner flat.
+- ACTION: A single drop of melted snow darkens the corner beside the smudged purple date stamp. Elena's thumb pauses completely still on the paper.
+- SOUND: Low steady hum of an overhead fluorescent tube, distant muffled station wind outside.
+
+2.5-5.0s THE LOOK UP.
+- CAMERA: Cuts to a 50mm eye-level medium close-up from Rowan's side of the counter, framing Elena on screen-right with Rowan's blurred rain-wet khaki shoulder anchoring the left foreground edge.
+- ACTION: Without lifting her head sharply, Elena raises ONLY her eyes from the ticket straight across the counter to Rowan's face. Her expression stays calm and unreadable; her fingers do not release the ticket yet.
+- SOUND: Quiet radiator tick inside the booth, soft hiss of distant train brakes far down the platform.
+
+5.0-7.5s THE SPOKEN LINE.
+- CAMERA: Slow subtle 65mm push-in toward Elena's face from the same screen-right side.
+- ACTION: Elena releases one slow quiet breath and speaks evenly with clear natural lip-sync: "This date closed three hours ago." She closes her mouth cleanly after the final word and keeps her gaze steady on Rowan.
+- SOUND: Elena's calm low voice, room tone continuing uninterrupted.
+
+7.5-10.0s THE RETURN SLIDE.
+- CAMERA: Cuts back to the 85mm counter angle looking past the brass grille.
+- ACTION: Elena gently slides the damp ticket stub two inches back toward Rowan's side of the counter using two fingers, then withdraws her hand neatly into the warm lamp shadow. Rowan's fingers hesitate motionless beside the stub.
+- SOUND: Soft dry whisper of damp paper sliding over lacquered oak, steady booth hum settling into silence.
