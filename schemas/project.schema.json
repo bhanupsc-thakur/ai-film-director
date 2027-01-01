@@ -49,6 +49,21 @@
               }
             }
           },
+          "character_states": {
+            "type": "object",
+            "description": "Maps character handle to active outfit/damage sheet or video tape UID (e.g., C01C_Kael_Bloodied or VT01C_Kael_Wounded_5s).",
+            "additionalProperties": { "type": "string" }
+          },
+          "previz_refs": {
+            "type": "array",
+            "description": "Optional motion previz (PV) or lens reference (LN) UIDs attached to this chapter.",
+            "items": { "type": "string" }
+          },
+          "prop_counters": {
+            "type": "object",
+            "description": "Tracks consumable/weapon states across cuts (e.g., magazine rounds remaining, blade owner/damage).",
+            "additionalProperties": { "type": ["string", "number", "boolean"] }
+          },
           "status": {
             "type": "string",
             "enum": [

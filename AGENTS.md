@@ -20,10 +20,10 @@ Always load skills from `.agents/skills/` (never duplicate root `SKILL.md` as an
 | --- | --- | --- |
 | **Chief Director (Orchestrator)** | `.agents/skills/ai-film-director/` | Intent triage, multi-department coordination, chapter chaining, project state, QA gate dispatch |
 | **Screenwriter** | `.agents/skills/film-screenwriter/` | Premise, character arcs, worldbuilding, beat sheets, scripts (ultrashort/short/feature/series), <=45s chapter splits |
-| **Director & Storyboarder** | `.agents/skills/film-director/` | Blocking, acting beats, camera language, editing, sound design, 2D/3D/stop-motion & fight choreography, Shot Review |
-| **Art & Visual Assets** | `.agents/skills/film-art-assets/` | Multi-panel character sheets (Nano Banana 3 / GPT Image / MJ), Verbal Drift-Lock Cards, scene plates, props, Start/End chapter keyframes |
+| **Director & Storyboarder** | `.agents/skills/film-director/` | Blocking, acting beats, decoupled stillness/micro-idles, camera language, exchange fight rhythm (`ta-ta-ta, TA`), `0.4–0.6s` clinches, on-demand `scripts/fight_moves.py`, Shot Review |
+| **Art & Visual Assets** | `.agents/skills/film-art-assets/` | Multi-panel character sheets, 5s split-screen Video Character Tapes (`VT`), progressive damage states, Verbal Drift-Lock Cards, clock-position plates, crowd boards, 4s 3D/block previz (`PV`), Start/End keyframes |
 | **Kling 4.5 Specialist** | `.agents/skills/film-kling/` | 4-Block Storyboard Prompts (0.5s shot lists), Diko Causal/11-Section Sakuga format, T2V & Start/End I2V, BGM-off defaults |
-| **Seedance / Jimeng Specialist** | `.agents/skills/film-seedance/` | V8 5-block format, Zone A/B Production Cards, verbatim `@AssetName` anchoring, timecode vs action-beat pacing |
+| **Seedance 2.6 / Jimeng Specialist** | `.agents/skills/film-seedance/` | V8 5-block format, Zone A/B Production Cards, verbatim `@AssetName` anchoring (`VT`/`C`/`L`/`CR`/`PV`/`LN`), One-Sentence Identity Locks, 15k-char density & take-iteration troubleshooting |
 | **Post-Production & Dailies Reviewer** | `.agents/skills/film-post-review/` | Timecode-only bad-take audits, targeted re-roll fixes, DaVinci Resolve assembly, ByteDance 4K/30fps/AIGC upscaling, cost ledger & commercial readiness |
 
 ## Pipeline Order & Approval Gates

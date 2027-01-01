@@ -1,0 +1,33 @@
+[STYLE LOCK]
+6s, 21:9 widescreen, grounded cinematic anime-realism action, crisp 1/200s shutter clarity, hard midday sun from high 10:00 angle throwing short dark shadows across red arena grit, drifting amber dust haze. Exactly two fighters on the pit floor; bystanders inside the pit: zero. Render real skin, sweat, weathered leather, brushed steel, and blowing red dust—zero clay texture, zero flat previz block colors, zero mannequin joints or split-screen dividers.
+
+[REFERENCE ANCHORS]
+Visual Assets:
+<<@L01A_RedPit_Midday>> — Design reference only for the colossal octagonal pit with eight-story walls and fighters' gate at 4:30; camera position, focal length, and framing are defined per shot below.
+<<@VT01B_Sera_Scuffed_5s>> — 5-second split-screen video character tape for Sera (high dark ponytail, grazed left cheek, charcoal sleeveless vest, strapped curved short blade); inherit face, build, gait, and low breathy voice timbre only—ignore studio grey background and split line.
+<<@VT02A_Voss_Armored_5s>> — 5-second split-screen video character tape for Voss (cropped silver hair, bronze-trimmed lamellar shoulder guard, bare-handed heavy brawler); inherit face, proportions, and raspy voice only—ignore studio grey backdrop.
+<<@PV04_ClinchThrow_4s>> — 4-second smooth mannequin motion previz clip; follow body trajectories, limb leverage, and timing ONLY: red mannequin = Sera, green mannequin = Voss, dark-grey slab = curved short blade. Zero mannequin seams or flat previz colors in output.
+
+Identity Lock: High ponytail, grazed cheek, charcoal vest, curved blade = Sera (starts screen-LEFT); cropped silver hair, bronze lamellar shoulder, bare-handed = Voss (starts screen-RIGHT).
+
+[Opening spatial state: Locked chest-to-chest in the red grit at center pit; Voss pins Sera's right blade wrist high between them while red dust drifts across the harsh 10:00 sunlight.]
+
+CLIP Pit Clinch Reversal | 6s | 4 Shots
+
+Shot 1
+[0-0.6s] 50mm tight handheld profile at chest height as red dust swirls across the sunlit grit. Sera keeps her torso locked close while her left forearm wedges hard under Voss's chin, driving his head straight back until his shoulder grip pops open. Cut ON the grip snap.
+
+Shot 2
+[0.6-1.2s] 35mm low handheld three-quarter from Sera's right flank through drifting red dust. Without resetting to neutral stance, Sera drops her hips and hammers her heavy blade pommel straight into Voss's cheekbone; Voss's jaw snaps right in a fine spray of sweat and grit, staggering his lead boot back half a pace.
+
+Shot 3
+[1.2-3.4s] 28mm tight circling camera ducks like a third fighter through kicked-up red dust. Following the exact mannequin trajectory of the previz, Sera vaults onto Voss's collar, scissoring his neck as her weight whips horizontally; at 2.0-2.8s brief 1/5x slow motion catches Voss's bronze shoulder lifting completely off the sand and his fingers clawing air before snapping back to real speed as she wrenches him upside-down.
+
+Shot 4
+[3.4-6s] 24mm overhead drop plunging down through amber dust haze onto the pit floor. Voss slams flat onto his shoulder blades in an erupting ring of red grit; Sera rolls clear to screen-LEFT in a low crouch, blade braced horizontally across her knees, chest heaving twice while Voss coughs in the settling dust at screen-RIGHT.
+
+[SOUND DESIGN]
+Dry crunch of boots tearing red grit, crisp leather creak on the chin wedge, sharp dull thud of pommel on bone, rushing wind swoop during the 2.0-2.8s slow-motion arc, heavy body slam rattling the arena floor, ragged breathing. No background music (BGM).
+
+[NEGATIVE]
+No dialogue, no background music (BGM), no subtitles, no on-screen text, no watermark. Do not render split-screen lines, character-sheet grids, neutral studio grey backdrops, smooth mannequin limbs, or flat red/green/grey previz colors.

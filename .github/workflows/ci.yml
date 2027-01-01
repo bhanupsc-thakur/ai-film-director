@@ -24,11 +24,18 @@ jobs:
         run: |
           python3 scripts/lint_prompt.py --mode kling --chained examples/kling-4block-anime-fight.txt
           python3 scripts/lint_prompt.py --mode kling examples/kling-4block-dialogue.txt
-      - name: Lint bundled Seedance example
+      - name: Lint bundled Seedance examples
         run: |
           python3 scripts/lint_prompt.py --mode seedance \
             --assets "L01_Laundromat_Night,C01A_Mira_GreyWorkShirt" \
             examples/seedance-v8-zone-b.txt
+          python3 scripts/lint_prompt.py --mode seedance \
+            --assets "L01A_RedPit_Midday,VT01B_Sera_Scuffed_5s,VT02A_Voss_Armored_5s,PV04_ClinchThrow_4s" \
+            examples/seedance-v8-previz-clinch.txt
+      - name: Smoke-test fight move choreography lookup
+        run: |
+          python3 scripts/fight_moves.py --list-styles
+          python3 scripts/fight_moves.py --exchange 4 --styles "dagger-cqc,judo-wrestling" --seed 42 --markdown
       - name: Smoke-test installer
         run: |
           python3 scripts/install.py --dest /tmp/test-ai-film-skills
@@ -37,3 +44,4 @@ jobs:
         run: |
           python3 scripts/export_bundle.py --preset full --out /tmp/ai-film-director-full.md
           python3 scripts/export_bundle.py --preset full --no-refs --stats-only
+          python3 scripts/export_bundle.py --preset director --include-moves --stats-only

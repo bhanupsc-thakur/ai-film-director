@@ -27,16 +27,16 @@
 - [Asset-Driven Story DNA](.agents/skills/film-screenwriter/references/story-dna-and-types.md): Tier A/B/C asset routing and reference-video Story DNA abstraction.
 
 ### 3. Director, Storyboarder & Fight Choreographer
-- [film-director SKILL.md](.agents/skills/film-director/SKILL.md): Blocking, shot table format, 180-degree spatial locks, and internal Shot Review gates.
-- [Camera, Blocking & Acting](.agents/skills/film-director/references/camera-blocking-acting.md): Spatial axis locks, speaker/listener beats, prop handoff chains, and sound-led sequencing.
-- [Fight & Anime Direction](.agents/skills/film-director/references/fight-and-anime-direction.md): ~15–22 shots/45s pacing, body-to-body distance, fighter-anchored light trails with 3–6f clash close-ups, hit-stops, and B&W impact frames.
+- [film-director SKILL.md](.agents/skills/film-director/SKILL.md): Blocking, shot table format, 180-degree spatial locks, exchange rhythm, and internal Shot Review gates.
+- [Camera, Blocking & Acting](.agents/skills/film-director/references/camera-blocking-acting.md): Spatial axis locks, speaker/listener beats, decoupled stillness + micro-idles, timed multi-leg camera moves, prop handoff chains, and sound-led sequencing.
+- [Fight & Anime Direction](.agents/skills/film-director/references/fight-and-anime-direction.md): ~15–22 shots/45s pacing, exchange rhythm (`ta-ta-ta, TA`, cut on hit, once-per-clip slow-mo), `0.4–0.6s` clinch beats, body-to-body distance, fighter-anchored light trails, and on-demand `scripts/fight_moves.py` lookup.
 - [3-Pass Shot Review](.agents/skills/film-director/references/shot-review-protocol.md): Blind read + Script/Audio + Mute Visual + Cut-by-Cut continuity protocol.
 
 ### 4. Art Department & Visual Asset Bible
-- [film-art-assets SKILL.md](.agents/skills/film-art-assets/SKILL.md): Character consistency, master lighting neutrality, and handoff contracts.
-- [Character Sheets & Drift-Locks](.agents/skills/film-art-assets/references/character-sheets-and-drift-locks.md): Nano Banana 3 numbered 6-panel sheets, Diko 3:4 & 16:9 turnarounds, and mandatory Verbal Drift-Lock Cards.
-- [Chapter Keyframes & Plates](.agents/skills/film-art-assets/references/chapter-keyframes-and-plates.md): Start+End chapter keyframe chaining, 16:9 empty scene plates, 9-grids, and single-frame repair.
-- [Asset Review](.agents/skills/film-art-assets/references/asset-review.md): Gate 3 visual asset audit criteria.
+- [film-art-assets SKILL.md](.agents/skills/film-art-assets/SKILL.md): "Show the look. Write the time." 4-type reference system (`VT` video tapes, sheets, `PV` motion previz, `LN` lens clips) and handoff contracts.
+- [Character Sheets & Drift-Locks](.agents/skills/film-art-assets/references/character-sheets-and-drift-locks.md): 6-panel sheets, 3:4 & 16:9 turnarounds, 5s split-screen Video Character Tapes (`VT`), progressive damage stages, One-Sentence Identity Anchors, and Verbal Drift-Lock Cards.
+- [Chapter Keyframes & Plates](.agents/skills/film-art-assets/references/chapter-keyframes-and-plates.md): Start+End chapter keyframe chaining, clock-position empty plates (`"design reference only"`), crowd boards (`CR`), 4s color-coded block/mannequin previz (`PV`), lens clips (`LN`), and pre-video still cleanup/repair.
+- [Asset Review](.agents/skills/film-art-assets/references/asset-review.md): Gate 3 visual asset audit criteria and pre-video artifact hygiene.
 
 ### 5. Kling 4.5 Video Prompt Specialist
 - [film-kling SKILL.md](.agents/skills/film-kling/SKILL.md): T2V, First-Frame I2V, Start+End Chained I2V, 4-Block & Sakuga mode selection.
@@ -45,11 +45,12 @@
 - [Timing, Sound & BGM-Off](.agents/skills/film-kling/references/timing-sound-and-bgm.md): 45s / 16k-token budget, mandatory BGM-off / clean-canvas defaults, and cross-clip audio boundaries.
 - [Kling Prompt QA](.agents/skills/film-kling/references/prompt-qa.md): Mechanical linting (`lint_prompt.py --mode kling`) + Gate 4 blind-read review.
 
-### 6. Seedance / Jimeng Prompt Specialist
-- [film-seedance SKILL.md](.agents/skills/film-seedance/SKILL.md): V8 5-block format, Zone A/B Production Cards, and verbatim `@AssetName` binding.
-- [V8 & A/B Cards](.agents/skills/film-seedance/references/v8-and-ab-cards.md): V8 template and strict Zone A / Zone B separation.
-- [Asset Anchoring & Sound](.agents/skills/film-seedance/references/asset-anchoring-and-sound.md): Verbatim tag syntax, face-model precedence, and timecode vs. action-beat selection.
-- [Seedance Prompt QA](.agents/skills/film-seedance/references/prompt-qa.md): Mechanical `@AssetName` linting + Gate 4 verification.
+### 6. Seedance 2.6 / Jimeng Prompt Specialist
+- [film-seedance SKILL.md](.agents/skills/film-seedance/SKILL.md): V8 5-block format, Zone A/B Production Cards, verbatim `@AssetName` anchoring across 4 ref types, and 15k-char density rules.
+- [V8 & A/B Cards](.agents/skills/film-seedance/references/v8-and-ab-cards.md): V8 template, strict Zone A/B separation, One-Sentence Identity Anchors, exact/zero-count locks, physical analogies, per-shot weather restatement, and 15k-char density + spoken-language lock.
+- [Asset Anchoring & Sound](.agents/skills/film-seedance/references/asset-anchoring-and-sound.md): Verbatim tag syntax for stills, `VT` video tapes, `PV` previz with anti-bleed, `CR` crowd boards, `LN` lens clips, and half-second clinch vs. action-beat pacing.
+- [Take-Iteration Troubleshooting](.agents/skills/film-seedance/references/iteration-troubleshooting.md): Symptom-to-rewrite guide for grapple swaps, previz clay bleed, weather drop-off, frozen idles, camera freeze, scale/material fixes, and 3-take escalation.
+- [Seedance Prompt QA](.agents/skills/film-seedance/references/prompt-qa.md): Mechanical `@AssetName`, 15k-char, previz anti-bleed, slow-mo cap, and CJK dialogue-language linting + Gate 4 verification.
 
 ### 7. Dailies Reviewer, Editor & 4K Post-Production
 - [film-post-review SKILL.md](.agents/skills/film-post-review/SKILL.md): Generate -> audit -> fix -> cut -> upscale loop.
@@ -57,11 +58,12 @@
 - [Editing & 4K Upscale](.agents/skills/film-post-review/references/editing-and-4k-upscale.md): DaVinci Resolve incremental assembly, separate music mix, and single-pass ByteDance 4K / Standard / 30 FPS / AIGC upscaling (avoiding 60 FPS for anime).
 - [Cost Ledger & Commercial Readiness](.agents/skills/film-post-review/references/cost-ledger-and-commercial.md): Separate USD vs. platform credit tracking and Original-IP commercial clearance.
 
-## CLI Tools & Schemas (`scripts/`, `schemas/`)
+## CLI Tools, Move Bank & Schemas (`scripts/`, `data/`, `schemas/`)
 - [scripts/install.py](scripts/install.py): Zero-dep installer (`--target claude|claude-project|agents|gemini|gemini-project|cursor|project`, `--check`, `--update`).
-- [scripts/export_bundle.py](scripts/export_bundle.py): Compile standalone Markdown bundles for Claude Projects, Gemini Gems, Custom GPTs, and raw LLM APIs.
-- [scripts/lint_prompt.py](scripts/lint_prompt.py): Deterministic linter for `--mode fountain`, `--mode kling [--chained]`, and `--mode seedance [--assets ...]`.
-- [scripts/init_project.py](scripts/init_project.py): Non-destructive staged project scaffolder.
+- [scripts/export_bundle.py](scripts/export_bundle.py): Compile standalone Markdown bundles for Claude Projects, Gemini Gems, Custom GPTs, and raw LLM APIs (`--include-moves` opt-in).
+- [scripts/lint_prompt.py](scripts/lint_prompt.py): Deterministic linter for `--mode fountain`, `--mode kling [--chained]`, and `--mode seedance [--assets ...]` (15k-char ceiling, previz anti-bleed, slow-mo cap, CJK spoken-language lock).
+- [scripts/fight_moves.py](scripts/fight_moves.py) & [data/fight-moves.json](data/fight-moves.json): Zero-bloat queryable 120-move combat choreography catalog (12 archetypes) and `ta-ta-ta, TA` rhythm-exchange builder.
+- [scripts/init_project.py](scripts/init_project.py): Non-destructive staged project scaffolder with damage-state and prop-counter manifest fields.
 - [scripts/production_ledger.py](scripts/production_ledger.py): Take, keep-rate, bad-timecode, USD, and platform-credit ledger.
 - [scripts/check_skills.py](scripts/check_skills.py): Strict `agentskills.io` / Codex / Claude compliance and link auditor.
 
@@ -70,4 +72,5 @@
 - [examples/character-sheet-lock-card.md](examples/character-sheet-lock-card.md): Nano Banana 3 6-panel sheet prompt + Verbal Drift-Lock Card.
 - [examples/kling-4block-anime-fight.txt](examples/kling-4block-anime-fight.txt): 18s Start+End chained anime fight prompt.
 - [examples/kling-4block-dialogue.txt](examples/kling-4block-dialogue.txt): 10s live-action dialogue prompt.
-- [examples/seedance-v8-ab-card.md](examples/seedance-v8-ab-card.md) & [examples/seedance-v8-zone-b.txt](examples/seedance-v8-zone-b.txt): Seedance V8 A/B Production Card.
+- [examples/seedance-v8-ab-card.md](examples/seedance-v8-ab-card.md) & [examples/seedance-v8-zone-b.txt](examples/seedance-v8-zone-b.txt): Seedance V8 A/B Production Card (quiet night drama).
+- [examples/seedance-v8-previz-clinch.txt](examples/seedance-v8-previz-clinch.txt): Seedance 2.6 clinch reversal using 5s Video Character Tapes (`VT`), smooth mannequin previz (`PV`) with anti-bleed, One-Sentence Identity Lock, and `0.6s` beats.

@@ -48,3 +48,19 @@ When the user requests a **Production Card**, split deliverables cleanly into tw
 ### Zone B — Clean Standalone Execution Prompt (Copy-Paste Ready)
 - Contains ONLY the clean V8 5-block prompt ready to paste directly into Seedance / Jimeng.
 - Zero internal UIDs (except inside verbatim `<<@AssetName>>` tags), zero revision notes, zero `"see next clip"` reminders, zero placeholders.
+
+## 3. Seedance 2.6 Precision Craft Rules (Multi-Fighter & Dense Clips)
+
+Apply these battle-tested constraints inside `[STYLE LOCK]`, `[REFERENCE ANCHORS]`, and `CLIP` whenever directing dense combat, crowds, or multi-cut clips:
+
+1. **One-Sentence Visual Identity Anchor**: Right below `[REFERENCE ANCHORS]` in any 2+ fighter clip, add a single scannable disambiguation sentence pairing silhouette, hair/gear, and role (e.g., *"Identity Lock: Short-haired, winged, bare-handed, being thrown = Voss; high ponytail, curved short blade, hooked onto opponent's neck = Mira"*). This dramatically lowers limb and identity swaps during clinches.
+2. **Exact-Count & Zero-Count Locks**: Prefer verifiable counts over vague prohibitions (`"Exactly two fighters on the red sand"`, `"identical spectators side by side: zero"`, `"empty seats: zero"`, `"bystanders in the pit: zero"`).
+3. **Physical Analogies Over Abstract Measurements or VFX Jargon**:
+   - Use relatable scale comparisons (*"eight-story pit wall"*, *"fighter looks like an ant from the rim"*, *"orb the size of a human head"*) rather than bare meter numbers.
+   - Describe optical/VFX effects through real materials (*"transparent blown glass refracting dust"* instead of *"50% transparency"*).
+4. **Restate Persistent Weather & Atmosphere in EVERY Shot Segment**: Seedance drops rain, falling ash, dust haze, or volumetric shafts on internal cuts if you mention them only once in `[STYLE LOCK]`. Re-anchor the active weather briefly in every `Shot N` block.
+5. **Decouple Body Stillness from Camera Motion + Script Micro-Idles**: Put *"character holds completely still (chest rising on one shallow breath, eyes blinking once)"* and *"camera glides 20 degrees right"* in separate sentences so `"still"` does not freeze the camera and waiting actors never turn into statues.
+6. **15,000-Character Ceiling & Bilingual Density Rule**:
+   - Seedance 2.6 enforces a ~15,000-character hard prompt ceiling (stay below 13,500 chars for comfortable margin; validated by `scripts/lint_prompt.py --mode seedance`).
+   - For ultra-dense 10–30s multi-shot action where English prose exceeds 15,000 characters, authoring the action/camera prose in concise **Mandarin** packs ~2–3× more concrete timing detail per character—**provided** every spoken dialogue line explicitly declares its spoken language (e.g., `"speaks in English: '...'"`) so voices do not silently default to Mandarin.
+   - Cap slow-motion ramps (`1/5x`, `1/8x`) to **once per clip** to preserve impact weight.

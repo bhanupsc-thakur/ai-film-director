@@ -116,6 +116,74 @@ I told you never to come back.
         self.assertIn("UNFILMABLE_INTERIORITY", codes)
         self.assertIn("PARENTHETICAL_CRUTCH", codes)
 
+    def test_bundled_seedance_previz_clinch_example_passes_cleanly(self) -> None:
+        text = (REPO_ROOT / "examples" / "seedance-v8-previz-clinch.txt").read_text(encoding="utf-8")
+        report = lint_prompt.lint_seedance(
+            text,
+            expected_assets=[
+                "L01A_RedPit_Midday",
+                "VT01B_Sera_Scuffed_5s",
+                "VT02A_Voss_Armored_5s",
+                "PV04_ClinchThrow_4s",
+            ],
+        )
+        self.assertTrue(report.passed, msg=str(report.issues))
+        self.assertEqual(report.issues, [], msg=str(report.issues))
+        self.assertEqual(report.stats["timeline_end_s"], 6.0)
+
+    def test_seedance_catches_previz_without_anti_bleed_and_multi_slow_mo_and_char_limit(self) -> None:
+        filler = "Detailed dust particles drift across red arena stones. " * 290
+        bad_previz = f"""[STYLE LOCK]
+6s, 21:9 action. {filler}
+
+[REFERENCE ANCHORS]
+<<@PV04_ClinchThrow_4s>> — Smooth red and green mannequin previz clip.
+
+CLIP Test | 6s | 2 Shots
+Shot 1
+[0-3s] 1/5x slow motion jab lands hard.
+Shot 2
+[3-6s] 1/8x slow motion counter elbow connects.
+
+[SOUND DESIGN]
+Impacts only. No background music.
+
+[NEGATIVE]
+No music, no subtitles.
+"""
+        report = lint_prompt.lint_seedance(bad_previz, expected_assets=["PV04_ClinchThrow_4s"])
+        codes = {i.code for i in report.issues}
+        self.assertFalse(report.passed)
+        self.assertIn("SEEDANCE_CHAR_OVER_LIMIT", codes)
+        self.assertIn("MISSING_PREVIZ_ANTI_BLEED", codes)
+        self.assertIn("MULTIPLE_SLOW_MOTION", codes)
+
+    def test_seedance_warns_cjk_dialogue_without_spoken_language(self) -> None:
+        cjk_prompt = """[STYLE LOCK]
+8秒，21:9宽银幕，写实动作电影质感，正午硬光，红沙扬尘持续飘浮。
+
+[REFERENCE ANCHORS]
+《@VT01A_Sera_5s》 — 角色视频参考，固定脸型身材与声线，忽略灰底。
+
+CLIP Arena Line | 8s | 1 Shot
+Shot 1
+[0-8s] 35mm中近景缓慢推进，红沙在镜头前飘动。塞拉低声说："Three on one?" 随后微微抬头。
+
+[SOUND DESIGN]
+风声与沙粒摩擦声，禁止生成背景音乐。
+
+[NEGATIVE]
+无配乐，无字幕，禁止灰底背景。
+"""
+        report = lint_prompt.lint_seedance(cjk_prompt, expected_assets=["VT01A_Sera_5s"])
+        codes = {i.code for i in report.issues}
+        self.assertTrue(report.passed)
+        self.assertIn("CJK_DIALOGUE_LANGUAGE_UNSPECIFIED", codes)
+
+        fixed = cjk_prompt.replace('塞拉低声说："Three on one?"', '塞拉用英语低声说："Three on one?"')
+        fixed_report = lint_prompt.lint_seedance(fixed, expected_assets=["VT01A_Sera_5s"])
+        self.assertEqual(fixed_report.issues, [], msg=str(fixed_report.issues))
+
 
 if __name__ == "__main__":
     unittest.main()

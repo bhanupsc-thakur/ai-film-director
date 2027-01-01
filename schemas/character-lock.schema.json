@@ -23,15 +23,18 @@
           "anti_drift_prohibitions"
         ],
         "properties": {
-          "uid": { "type": "string", "pattern": "^C[0-9]{2}[A-Z]?$" },
+          "uid": { "type": "string", "pattern": "^(?:C|VT)[0-9]{2}[A-Z]?$" },
           "exact_asset_name": { "type": "string", "minLength": 3 },
           "handle": { "type": "string", "minLength": 1 },
           "tier": { "type": "string", "enum": ["A", "B", "C"] },
           "sheet_layout": {
             "type": "string",
-            "enum": ["nb3_6panel", "diko_4panel_3x4", "wide_3panel_16x9", "face_model"]
+            "enum": ["nb3_6panel", "diko_4panel_3x4", "wide_3panel_16x9", "face_model", "video_tape_5s"]
           },
           "sheet_path": { "type": "string" },
+          "video_tape_path": { "type": "string" },
+          "damage_stage": { "type": "string" },
+          "visual_anchor_one_liner": { "type": "string" },
           "body_and_build": { "type": "string" },
           "head_and_face_lock": { "type": "string" },
           "outfit_and_palette": { "type": "string" },

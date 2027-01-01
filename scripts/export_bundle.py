@@ -50,6 +50,7 @@ def build_bundle(
     skills: tuple[str, ...],
     *,
     include_refs: bool = True,
+    include_moves: bool = False,
     repo_root: Path = REPO_ROOT,
 ) -> tuple[str, dict[str, object]]:
     """Compile selected skills (and optionally their reference guides) into one self-contained Markdown file."""
@@ -83,12 +84,34 @@ def build_bundle(
                     f"\n---\n\n<!-- SOURCE: {rel_ref} -->\n\n{ref_md.read_text(encoding='utf-8').strip()}\n"
                 )
 
+    if include_moves:
+        import json
+
+        moves_path = repo_root / "data" / "fight-moves.json"
+        if not moves_path.is_file():
+            raise ValueError(f"Missing fight moves catalog: {moves_path}")
+        catalog = json.loads(moves_path.read_text(encoding="utf-8"))
+        rel_moves = moves_path.relative_to(repo_root).as_posix()
+        included_files.append(rel_moves)
+        move_lines = [
+            f"\n---\n\n<!-- SOURCE: {rel_moves} -->\n\n# Fight Choreography Move Bank ({len(catalog['moves'])} Moves)\n",
+            "| ID | Move | Style | Range | Role | Beat | Camera | Visual Cue | Physical Cost |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        ]
+        for m in catalog["moves"]:
+            move_lines.append(
+                f"| `{m['id']}` | {m['name']} | `{m['style']}` | {m['range']} | {m['role']} | "
+                f"{m['beat_s']}s | {m['camera_angle']} | {m['visual_cue']} | {m['physical_cost']} |"
+            )
+        parts.append("\n".join(move_lines) + "\n")
+
     content = "".join(parts).strip() + "\n"
     chars = len(content)
     byte_len = len(content.encode("utf-8"))
     stats: dict[str, object] = {
         "skills": list(skills),
         "include_refs": include_refs,
+        "include_moves": include_moves,
         "files_included": len(included_files),
         "chars": chars,
         "bytes": byte_len,
@@ -116,13 +139,20 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Bundle SKILL.md files only (compact pack for tight system-prompt character limits).",
     )
+    parser.add_argument(
+        "--include-moves",
+        action="store_true",
+        help="Opt-in: append the 120-move combat catalog (data/fight-moves.json) for non-CLI web chats.",
+    )
     parser.add_argument("--out", type=Path, help="Output Markdown file path (omit to print bundle to stdout).")
     parser.add_argument("--stats-only", action="store_true", help="Print size/token statistics without emitting bundle text.")
     args = parser.parse_args(argv)
 
     selected = PRESETS[args.preset] if args.preset else tuple(args.skills)
     try:
-        bundle, stats = build_bundle(selected, include_refs=not args.no_refs)
+        bundle, stats = build_bundle(
+            selected, include_refs=not args.no_refs, include_moves=args.include_moves
+        )
     except (OSError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -132,7 +162,10 @@ def main(argv: list[str] | None = None) -> int:
             f"Bundle stats: {stats['files_included']} files | "
             f"{stats['chars']:,} chars | {stats['bytes']:,} bytes | ~{stats['approx_tokens']:,} tokens"
         )
-        print(f"Skills: {', '.join(selected)} (refs={'on' if not args.no_refs else 'off'})")
+        print(
+            f"Skills: {', '.join(selected)} "
+            f"(refs={'on' if not args.no_refs else 'off'}, moves={'on' if args.include_moves else 'off'})"
+        )
         return 0
 
     if args.out:

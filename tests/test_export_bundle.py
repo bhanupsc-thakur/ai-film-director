@@ -37,6 +37,16 @@ class TestExportBundle(unittest.TestCase):
             text = out_path.read_text(encoding="utf-8")
             self.assertIn("SOURCE: .agents/skills/film-kling/references/four-block-skeleton.md", text)
 
+    def test_include_moves_opt_in_does_not_bloat_default_bundle(self) -> None:
+        base_content, base_stats = export_bundle.build_bundle(export_bundle.PRESETS["director"], include_refs=True)
+        moves_content, moves_stats = export_bundle.build_bundle(
+            export_bundle.PRESETS["director"], include_refs=True, include_moves=True
+        )
+        self.assertNotIn("SOURCE: data/fight-moves.json", base_content)
+        self.assertIn("SOURCE: data/fight-moves.json", moves_content)
+        self.assertIn("Windmill Neck-Lock Throw", moves_content)
+        self.assertEqual(int(moves_stats["files_included"]), int(base_stats["files_included"]) + 1)
+
 
 if __name__ == "__main__":
     unittest.main()

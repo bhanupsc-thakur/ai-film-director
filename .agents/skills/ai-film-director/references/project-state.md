@@ -35,9 +35,13 @@ Every visual and audio asset gets **one permanent, exact name** used identically
 | Asset Type | Prefix | Naming Convention | Examples |
 | --- | --- | --- | --- |
 | Face Model (dev only) | `F` + char num | `F<NN>_<Name>_FaceFront` | `F01_Kael_FaceFront` |
-| Character Sheet (outfit/state) | `C` + char num + state letter | `C<NN><A/B/C>_<Name>_<DistinctiveOutfit>` | `C01A_Kael_AshCloak`, `C01B_Kael_DamagedArmor` |
-| Scene / Location Plate | `L` + num (+ time/state letter) | `L<NN><opt>_<Location>_<Lighting>` | `L01A_BasaltRidge_Sunset`, `L01B_BasaltRidge_AshDusk` |
-| Prop / Weapon | `P` + num (+ state letter) | `P<NN><opt>_<Prop>_<State>` | `P01A_BrassCompass_Closed`, `P01B_BrassCompass_Cracked` |
+| Character Sheet (outfit/damage state) | `C` + char num + state letter | `C<NN><A/B/C/D>_<Name>_<State>` | `C01A_Kael_Clean`, `C01B_Kael_Scuffed`, `C01C_Kael_Bloodied` |
+| Video Character Tape (5s split-screen ref) | `VT` + char num + state letter | `VT<NN><A/B/C>_<Name>_<State>` | `VT01A_Kael_Clean_5s`, `VT01C_Kael_Wounded_5s` |
+| Scene / Location Plate | `L` + num (+ time/state letter) | `L<NN><opt>_<Location>_<Lighting>` | `L01A_ArenaPit_Noon`, `L01B_ArenaPit_AshDusk` |
+| Crowd Variety Board | `CR` + num | `CR<NN>_<Group>_<Count>` | `CR01_Spectators_BoardA` |
+| Prop / Weapon | `P` + num (+ state letter) | `P<NN><opt>_<Prop>_<State>` | `P01A_CurvedBlade_Clean`, `P01B_CurvedBlade_Chipped` |
+| Motion Previz Clip (3D block / mannequin) | `PV` + ch/shot + move | `PV<CH>_<Move>_<Dur>` | `PV04_ClinchThrow_4s`, `PV02_BladeDodge_4s` |
+| Optical Lens Reference Clip | `LN` + num | `LN<NN>_<LensProfile>` | `LN01_AnamorphicBW_3s` |
 | Creature / Mech / Vehicle | `B` / `V` + num | `B<NN>_<Name>`, `V<NN>_<Name>` | `B01_IronHound`, `V01_RailSkiff` |
 | FX Look / Keyframe | `FX` / `KF` + num | `FX<NN>_<Effect>`, `KF<CH>_<Start/End>` | `FX01_CyanArcLightning`, `KF03_Start`, `KF03_End` |
 | Voice / Audio Anchor | `A` + num | `A<NN>_<Speaker>_<Tone>` | `A01_Kael_CalmLow` |
@@ -45,16 +49,20 @@ Every visual and audio asset gets **one permanent, exact name** used identically
 ### Selection & Precedence Rules
 
 1. **Separate Development from Selection.** Track each asset's status explicitly: `text-only` → `planned` → `candidate` → `selected` → `retired`. Downloading a file or passing visual QA never automatically marks it `selected`; selection belongs to the user.
-2. **Same Character = Same Number.** `F01`, `C01A`, and `C01B` always belong to character 01. Letters (`A`, `B`, `C`) distinguish outfits or damage states; revisions of the same state track versions (`v1`, `v2`) separately rather than changing UIDs.
-3. **Face Models stay in Art Dev unless opted in.** Video reference prompts default to the selected full Character Sheet (`C01A_...`). Only reference an independent Face Model (`F01_...`) in video generation when the user explicitly instructs it.
+2. **Same Character = Same Number.** `F01`, `C01A`..`C01D`, and `VT01A`..`VT01D` always belong to character 01. Letters (`A`, `B`, `C`, `D`) track progressive outfits or accumulated battle damage across chapters; revisions of the same state track versions (`v1`, `v2`) separately rather than changing UIDs.
+3. **Character Tape vs. Sheet vs. Face Model Precedence.**
+   - When the target video model supports video references (e.g., Seedance 2.6) and a clean **5-second Video Character Tape (`VT01A_...`)** exists for the active damage stage, prefer the tape (locks body, face, gait, and voice in one slot) and do not attach a conflicting still face model.
+   - Otherwise, default to the selected full **Character Sheet (`C01A_...`)** + optional voice anchor (`A01_...`).
+   - **Face Models (`F01_...`) stay in Art Dev** unless the user explicitly opts in.
+4. **Pre-Generation Asset Sync Check.** Before generating video for any chapter, verify every `C`/`VT`/`L`/`P`/`PV`/`LN`/`A` asset referenced in the chapter prompt exists in the project manifest as `selected` and matches the current damage/prop stage.
 
 ## 3. Chapter Chaining Manifest (`chapters.json`)
 
 For continuous multi-minute films split into <=45s chapters:
 
-- Every chapter records: `chapter_id`, `title`, `target_duration_s`, `target_model`, `input_mode` (`t2v`, `i2v_first`, `i2v_start_end`), `start_frame_ref`, `end_frame_ref`, `previous_chapter_end_state`, `next_chapter_handoff_state`, `lighting_timeline`, `status` (`planned`, `keyframes_locked`, `storyboard_passed`, `prompt_linted`, `prompt_qa_passed`, `generating`, `cut_locked`).
+- Every chapter records: `chapter_id`, `title`, `target_duration_s`, `target_model`, `input_mode` (`t2v`, `i2v_first`, `i2v_start_end`, `reference_v8`), `start_frame_ref`, `end_frame_ref`, `previous_chapter_end_state`, `next_chapter_handoff_state`, `lighting_timeline`, optional `character_states` (mapping character UID → active damage state `C01C`/`VT01C`), optional `prop_counters` (tracking ammo, magazines, disarms, or blade state across cuts), and `status` (`planned`, `keyframes_locked`, `storyboard_passed`, `prompt_linted`, `prompt_qa_passed`, `generating`, `cut_locked`).
 - **Chain Invariant**: For consecutive chapters without an intentional scene cut, `Chapter[N+1].start_frame_ref` MUST equal `Chapter[N].end_frame_ref` (or the actual extracted final frame of Chapter N's winning take).
-- **Real Take Overrides Planned End Frame**: Once Chapter N's winning take is chosen in dailies review, record its actual final frame state (pose, weapon hand, lighting, debris) so Chapter N+1 starts from reality rather than an outdated storyboard guess.
+- **Real Take Overrides Planned End Frame**: Once Chapter N's winning take is chosen in dailies review, record its actual final frame state (pose, weapon hand, damage stage, remaining ammo, lighting, debris) so Chapter N+1 starts from reality rather than an outdated storyboard guess.
 
 ## 4. Resuming Across Sessions
 

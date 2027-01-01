@@ -65,7 +65,7 @@ def build_bible_markdown(title: str, target_model: str, stages: set[str]) -> str
         sections.append(
             """
 ## Asset Bible & Drift Locks
-Use canonical UIDs (`F01_...`, `C01A_...`, `L01A_...`, `P01A_...`, `A01_...`). Keep Verbal Drift-Lock Cards inside `characters.json`.
+Use canonical UIDs (`F01_...`, `C01A_...`, `VT01A_...`, `L01A_...`, `CR01_...`, `P01A_...`, `PV01_...`, `LN01_...`, `A01_...`). Keep Verbal Drift-Lock Cards inside `characters.json`.
 
 | UID | Exact Asset Name | Tier (A/B/C) | Version | Status | Active Chapters / Shots |
 | --- | --- | --- | --- | --- | --- |
@@ -110,6 +110,9 @@ def build_chapters_manifest(title: str, target_model: str, chapter_count: int) -
                 "previous_chapter_end_state": "" if idx == 1 else f"Matches {prev_end}",
                 "next_chapter_handoff_state": "",
                 "lighting_timeline": [],
+                "character_states": {},
+                "previz_refs": [],
+                "prop_counters": {},
                 "status": "planned",
             }
         )

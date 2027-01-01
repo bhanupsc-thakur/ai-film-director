@@ -79,6 +79,33 @@ MALFORMED_TAG_RE = re.compile(
     r"<<\s*[@＠][^>]*$|《\s*[@＠][^》]*$|^\s*(?:[-*•]\s*)?[@＠][A-Za-z0-9_]+"
 )
 
+SEEDANCE_CHAR_SOFT_LIMIT = 13_500
+SEEDANCE_CHAR_HARD_LIMIT = 15_000
+
+PREVIZ_ASSET_RE = re.compile(r"^(?:PV\d|PV_)|(?:previz|mannequin|block_?ref)", re.IGNORECASE)
+PREVIZ_PROSE_RE = re.compile(r"\b(?:previz|mannequin|colored[\s-]block)\b", re.IGNORECASE)
+PREVIZ_ANTI_BLEED_RE = re.compile(
+    r"\b(?:zero|no|never|do\s+not|without|forbid|exclude)\b[^.\n]{0,80}"
+    r"\b(?:clay|mannequin|previz|flat\s+(?:block|color|red|green|previz)|block\s+color)\b|"
+    r"(?:禁止|不保留|不要出现|无).{0,25}(?:白模|灰模|色块|人偶|黏土)",
+    re.IGNORECASE,
+)
+SLOW_MO_RE = re.compile(
+    r"\b(?:slow[\s-]?motion|slo[\s-]?mo|1/[2-9]x|1/1[0-6]x|0\.[1-5]x\s+speed)\b|慢动作|慢镜",
+    re.IGNORECASE,
+)
+CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
+CJK_DIALOGUE_CUE_RE = re.compile(
+    r'(?:说|喊|低声|道|开口|台词|对白|\bsays\b|\bspeaks\b|\bwhispers\b|\bshouts\b).{0,16}["“「]|'
+    r'["“「][^"”」\n]{2,}["”」]',
+    re.IGNORECASE,
+)
+SPOKEN_LANG_RE = re.compile(
+    r"\b(?:english|japanese|korean|spanish|french|german|mandarin|cantonese|spoken\s+in)\b|"
+    r"英语|英文|日语|日文|韩语|法语|西班牙语|德语|粤语|普通话|中文台词|中文对白",
+    re.IGNORECASE,
+)
+
 
 @dataclass
 class Issue:
@@ -395,6 +422,8 @@ def lint_kling(
         intervals = parse_timeline_intervals(shots_body, shots_line)
         stats = validate_timeline(intervals, declared_duration, max_duration, allow_fast_cuts, issues)
 
+        check_slow_motion_cap(shots_body, shots_line, issues)
+
         if chained and intervals:
             first_chunk = "\n".join(shots_body.splitlines()[:6])
             last_chunk = "\n".join(shots_body.splitlines()[-10:])
@@ -421,6 +450,23 @@ def lint_kling(
     return LintReport(mode="kling", passed=passed, stats=stats, issues=issues)
 
 
+def check_slow_motion_cap(shot_body: str, base_line: int, issues: list[Issue]) -> None:
+    """Warn if a single clip schedules more than one slow-motion beat."""
+    slow_lines: list[int] = []
+    for rel_idx, line in enumerate(shot_body.splitlines(), 1):
+        if SLOW_MO_RE.search(line):
+            slow_lines.append(base_line + rel_idx)
+    if len(slow_lines) > 1:
+        issues.append(
+            Issue(
+                "WARN",
+                "MULTIPLE_SLOW_MOTION",
+                f"Found {len(slow_lines)} slow-motion beats inside one clip; cap slow motion to at most once per clip to preserve impact weight.",
+                slow_lines[1],
+            )
+        )
+
+
 SEEDANCE_BLOCKS = (
     ("STYLE LOCK", re.compile(r"^\s*\[STYLE\s+LOCK\]\s*$", re.IGNORECASE)),
     ("REFERENCE ANCHORS", re.compile(r"^\s*\[(?:REFERENCE\s+ANCHORS|参考图锚定)\]\s*$", re.IGNORECASE)),
@@ -440,6 +486,24 @@ def lint_seedance(
 ) -> LintReport:
     issues: list[Issue] = []
     sections = extract_sections(text, SEEDANCE_BLOCKS)
+    char_count = len(text)
+
+    if char_count > SEEDANCE_CHAR_HARD_LIMIT:
+        issues.append(
+            Issue(
+                "ERROR",
+                "SEEDANCE_CHAR_OVER_LIMIT",
+                f"Prompt is {char_count:,} chars, exceeding Seedance 2.6's {SEEDANCE_CHAR_HARD_LIMIT:,}-char ceiling. Trim visual prose covered by references or split into two clips.",
+            )
+        )
+    elif char_count > SEEDANCE_CHAR_SOFT_LIMIT:
+        issues.append(
+            Issue(
+                "WARN",
+                "SEEDANCE_CHAR_NEAR_LIMIT",
+                f"Prompt is {char_count:,} chars (approaching Seedance 2.6's {SEEDANCE_CHAR_HARD_LIMIT:,}-char ceiling). Leave margin for platform wrapper overhead.",
+            )
+        )
 
     required = ["STYLE LOCK", "CLIP", "SOUND DESIGN", "NEGATIVE"]
     if not t2v:
@@ -514,6 +578,19 @@ def lint_seedance(
             if name not in found_names:
                 issues.append(Issue("ERROR", "MISSING_ASSET", f"Expected selected asset '@{name}' is missing from prompt."))
 
+    # Previz anti-bleed check: if a PV/previz/mannequin reference is attached, forbid clay/block bleed-through
+    anchors_body = sections.get("REFERENCE ANCHORS", (0, ""))[1]
+    has_previz = any(PREVIZ_ASSET_RE.search(name) for _, name in found_tags) or bool(PREVIZ_PROSE_RE.search(anchors_body))
+    if has_previz and not PREVIZ_ANTI_BLEED_RE.search(text):
+        issues.append(
+            Issue(
+                "ERROR",
+                "MISSING_PREVIZ_ANTI_BLEED",
+                "Motion previz/mannequin reference attached without an explicit anti-bleed rule forbidding clay, mannequin limbs, or flat previz colors in output.",
+                sections["REFERENCE ANCHORS"][0] if "REFERENCE ANCHORS" in sections else None,
+            )
+        )
+
     if not allow_bgm and not BGM_OFF_RE.search(text):
         issues.append(
             Issue(
@@ -523,8 +600,9 @@ def lint_seedance(
             )
         )
 
-    # Validate optional timecodes inside CLIP
+    # Validate optional timecodes, slow-mo cap, and CJK spoken-language lock inside CLIP
     stats: dict[str, object] = {
+        "char_count": char_count,
         "asset_tags_found": [name for _, name in found_tags],
         "timed_shots": 0,
     }
@@ -538,6 +616,17 @@ def lint_seedance(
             timeline_stats = validate_timeline(intervals, declared_dur, max_duration, allow_fast_cuts=False, issues=issues)
             stats.update(timeline_stats)
             stats["timed_shots"] = len(intervals)
+        check_slow_motion_cap(clip_body, clip_line, issues)
+
+        if len(CJK_CHAR_RE.findall(text)) >= 40 and CJK_DIALOGUE_CUE_RE.search(clip_body) and not SPOKEN_LANG_RE.search(text):
+            issues.append(
+                Issue(
+                    "WARN",
+                    "CJK_DIALOGUE_LANGUAGE_UNSPECIFIED",
+                    "Mandarin/CJK prompt contains spoken dialogue without naming the spoken language; declare it explicitly (e.g., 'speaks in English') so voices do not silently default to Chinese.",
+                    clip_line,
+                )
+            )
 
     passed = not any(i.severity == "ERROR" for i in issues)
     return LintReport(mode="seedance", passed=passed, stats=stats, issues=issues)
